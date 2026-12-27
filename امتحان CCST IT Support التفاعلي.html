@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>امتحان CCST IT Support التفاعلي</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo (Arabic) & Inter (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            ar: ['Cairo', 'sans-serif'],
+            en: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            cisco: {
+              navy: '#0f172a',
+              slate: '#1e293b',
+              blue: '#0284c7',
+              light: '#38bdf8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+    }
+    .ltr-text {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 9999px;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0f172a] dark:text-slate-100 min-h-screen transition-colors duration-300">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-[#0f172a]/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-sky-600 flex items-center justify-center text-white font-bold shadow-lg shadow-sky-600/20">
+          CCST
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold leading-tight">امتحان CCST IT Support التفاعلي</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">بنك أسئلة Cisco Certified Support Technician</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Live Exam Stats (hidden on start screen) -->
+        <div id="headerStats" class="hidden flex items-center gap-2 sm:gap-3 text-xs sm:text-sm font-bold">
+          <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            السؤال <span id="statCurrent" class="text-sky-600 dark:text-sky-400">1</span> من <span id="statTotal">0</span>
+          </span>
+          <span class="px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/50">
+            النتيجة: <span id="statScore">0</span>
+          </span>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggle" type="button" aria-label="تبديل الوضع"
+          class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div id="progressBarContainer" class="hidden w-full h-1.5 bg-slate-200 dark:bg-slate-800">
+      <div id="progressBar" class="h-full bg-gradient-to-l from-sky-500 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ===================== START SCREEN ===================== -->
+    <section id="startScreen" class="fade-in max-w-2xl mx-auto">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-900/5 dark:shadow-black/30">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 text-xs font-bold mb-4">
+          <span>🎯</span> محاكاة كاملة مع صور توضيحية وشرح عربي
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">امتحان CCST IT Support التفاعلي</h2>
+        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+          تدرّب على أسئلة شهادة سيسكو للدعم الفني (CCST) بالصياغة الإنجليزية الأصلية مع واجهة عربية كاملة،
+          تلميحات ذكية لكل سؤال، رسوم توضيحية عالية الدقة لأسئلة الصور، وشرح فوري لكل إجابة صحيحة أو خاطئة.
+        </p>
+
+        <!-- Question Count Selector -->
+        <div class="mb-6">
+          <label class="block text-sm font-bold mb-3 text-slate-700 dark:text-slate-200">اختر عدد الأسئلة:</label>
+          <div class="grid grid-cols-3 gap-3" id="countOptions">
+            <button type="button" data-count="all"
+              class="count-btn active p-3 rounded-xl border-2 border-sky-500 bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 font-bold text-sm transition">
+              كل الأسئلة (<span id="totalBankCount">0</span>)
+            </button>
+            <button type="button" data-count="20"
+              class="count-btn p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-sky-400 font-bold text-sm transition">
+              20 سؤال عشوائي
+            </button>
+            <button type="button" data-count="10"
+              class="count-btn p-3 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-sky-400 font-bold text-sm transition">
+              10 أسئلة سريعة
+            </button>
+          </div>
+        </div>
+
+        <!-- Start Buttons -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button id="startRandomBtn" type="button"
+            class="flex-1 py-3.5 px-6 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-base shadow-lg shadow-sky-600/25 transition active:scale-[0.99]">
+            🔀 ابدأ الامتحان (بترتيب عشوائي)
+          </button>
+          <button id="startOriginalBtn" type="button"
+            class="sm:w-auto py-3.5 px-6 rounded-2xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold text-sm transition">
+            📋 الترتيب الأصلي
+          </button>
+        </div>
+
+        <!-- Feature Badges -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 text-center text-xs font-semibold text-slate-600 dark:text-slate-400">
+          <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60">💡 تلميح لكل سؤال</div>
+          <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60">🖼️ محاكاة أسئلة الصور</div>
+          <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60">✅ شرح الإجابة فوريًا</div>
+          <div class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60">📊 تقرير ومراجعة الأخطاء</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EXAM SCREEN ===================== -->
+    <section id="examScreen" class="hidden fade-in">
+      <!-- Question Card -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-8 shadow-xl shadow-slate-900/5 dark:shadow-black/30">
+        <!-- Card Top Meta -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="qBadge" class="px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 text-xs font-bold">
+              Q1
+            </span>
+            <span id="qTypeBadge" class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold">
+              اختيار واحد
+            </span>
+            <span id="qCategoryBadge" class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 text-xs font-semibold hidden sm:inline-flex">
+              Hardware
+            </span>
+          </div>
+
+          <button id="hintToggleBtn" type="button"
+            class="px-3.5 py-1.5 rounded-xl bg-amber-100 dark:bg-amber-950/50 hover:bg-amber-200 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700/60 text-xs font-bold transition flex items-center gap-1.5">
+            <span>💡</span> إظهار التلميح (Hint)
+          </button>
+        </div>
+
+        <!-- Hint Box -->
+        <div id="hintBox" class="hidden mb-5 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 text-amber-900 dark:text-amber-200 text-sm leading-relaxed space-y-3">
+          <div class="flex items-start gap-2">
+            <span class="shrink-0 px-2 py-0.5 rounded-md bg-amber-200/80 dark:bg-amber-800/70 text-[11px] font-bold">عربي</span>
+            <span id="hintTextAr" class="flex-1"></span>
+          </div>
+          <div class="border-t border-amber-200/80 dark:border-amber-800/50 pt-2.5 flex items-start gap-2 ltr-text">
+            <span class="shrink-0 px-2 py-0.5 rounded-md bg-amber-200/80 dark:bg-amber-800/70 text-[11px] font-bold font-en">EN</span>
+            <span id="hintTextEn" class="flex-1 font-en text-xs sm:text-sm"></span>
+          </div>
+        </div>
+
+        <!-- Question Text (English LTR) -->
+        <div id="qText" class="ltr-text text-sm sm:text-base md:text-lg font-semibold text-slate-900 dark:text-slate-50 leading-relaxed mb-5 whitespace-pre-line"></div>
+
+        <!-- Visual Container (SVG / Windows UI Mockups) -->
+        <div id="visualContainer" class="hidden mb-6 p-3 sm:p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 overflow-x-auto"></div>
+
+        <!-- Answer Area (Options / TF / Matching) -->
+        <div id="answerArea" class="space-y-3"></div>
+
+        <!-- Submit Button for Multi-select / TF / Matching -->
+        <div id="submitContainer" class="hidden mt-5">
+          <button id="submitAnswerBtn" type="button"
+            class="w-full sm:w-auto py-3 px-8 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm shadow-lg shadow-sky-600/20 transition">
+            تأكيد الإجابة
+          </button>
+        </div>
+
+        <!-- Feedback & Explanation Box -->
+        <div id="feedbackBox" class="hidden mt-6 p-5 rounded-2xl border text-sm sm:text-base leading-relaxed fade-in">
+          <div id="feedbackTitle" class="font-extrabold text-base sm:text-lg mb-2"></div>
+          <div id="feedbackBody" class="space-y-2 text-slate-800 dark:text-slate-200"></div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-8 pt-5 border-t border-slate-200 dark:border-slate-800">
+          <button id="prevBtn" type="button"
+            class="py-2.5 px-5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-sm disabled:opacity-40 transition">
+            ← السؤال السابق
+          </button>
+
+          <button id="toggleNavBtn" type="button"
+            class="py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-xs sm:text-sm transition">
+            خريطة الأسئلة ▾
+          </button>
+
+          <button id="nextBtn" type="button"
+            class="py-2.5 px-6 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm transition">
+            السؤال التالي →
+          </button>
+        </div>
+
+        <!-- Question Navigator Drawer -->
+        <div id="questionNavigator" class="hidden mt-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+          <div class="flex items-center justify-between mb-3 text-xs text-slate-500 dark:text-slate-400">
+            <span class="font-bold">انتقل لأي سؤال مباشرة:</span>
+            <div class="flex items-center gap-3">
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></i> صح</span>
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></i> خطأ</span>
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-slate-400 inline-block"></i> لم يُجب</span>
+            </div>
+          </div>
+          <div id="navGrid" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-12 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Quick Action -->
+      <div class="mt-4 flex justify-center">
+        <button id="finishExamBtn" type="button"
+          class="text-xs sm:text-sm font-bold text-slate-500 hover:text-rose-500 dark:text-slate-400 dark:hover:text-rose-400 transition underline underline-offset-4">
+          إنهاء الامتحان وعرض النتيجة النهائية
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== SUMMARY SCREEN ===================== -->
+    <section id="summaryScreen" class="hidden fade-in max-w-3xl mx-auto">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl text-center">
+        <div id="passBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-extrabold mb-4"></div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">النتيجة النهائية للامتحان</h2>
+        <p id="summarySubtitle" class="text-slate-500 dark:text-slate-400 text-sm mb-6"></p>
+
+        <!-- Percentage Circle -->
+        <div class="relative w-36 h-36 mx-auto mb-6 flex items-center justify-center rounded-full border-8 border-slate-200 dark:border-slate-800">
+          <div class="text-center">
+            <div id="finalPercent" class="text-3xl font-extrabold text-sky-600 dark:text-sky-400">0%</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 font-semibold">النسبة المئوية</div>
+          </div>
+        </div>
+
+        <!-- Breakdown Grid -->
+        <div class="grid grid-cols-3 gap-3 mb-8">
+          <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/50">
+            <div id="sumCorrect" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+            <div class="text-xs font-bold text-emerald-700 dark:text-emerald-300 mt-1">إجابات صحيحة</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/50">
+            <div id="sumWrong" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400">0</div>
+            <div class="text-xs font-bold text-rose-700 dark:text-rose-300 mt-1">إجابات خاطئة</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div id="sumUnanswered" class="text-2xl font-extrabold text-slate-600 dark:text-slate-300">0</div>
+            <div class="text-xs font-bold text-slate-500 dark:text-slate-400 mt-1">بدون إجابة</div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-3 justify-center mb-6">
+          <button id="retakeRandomBtn" type="button"
+            class="py-3.5 px-6 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-sm shadow-lg shadow-sky-600/20 transition">
+            🔀 إعادة الامتحان بترتيب جديد
+          </button>
+          <button id="reviewWrongBtn" type="button"
+            class="py-3.5 px-6 rounded-2xl bg-rose-100 dark:bg-rose-950/50 hover:bg-rose-200 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 font-bold text-sm transition">
+            مراجعة الأخطاء فقط
+          </button>
+          <button id="reviewAllBtn" type="button"
+            class="py-3.5 px-6 rounded-2xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold text-sm transition">
+            مراجعة الكل
+          </button>
+        </div>
+
+        <!-- Review List Container -->
+        <div id="reviewContainer" class="hidden text-right space-y-4 mt-8 pt-6 border-t border-slate-200 dark:border-slate-800"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. VISUAL MOCKUPS (Crisp Inline SVGs & Realistic HTML Windows UI Mockups)
+     * =========================================================================
+     */
+    const visuals = {
+      q3: () => `
+        <div class="flex flex-col items-center">
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-2 font-bold">رسم توضيحي للوحة الأم (Motherboard) — لاحظ مواقع الأسهم (Top / Left / Right):</p>
+          <svg viewBox="0 0 600 320" class="w-full max-w-xl rounded-xl border border-slate-300 dark:border-slate-700 bg-[#2b211e]">
+            <!-- PCB Base -->
+            <rect x="20" y="20" width="560" height="280" rx="8" fill="#3a2c27" stroke="#5c473f" stroke-width="3"/>
+            <!-- Rear I/O ports -->
+            <rect x="30" y="50" width="42" height="190" fill="#94a3b8" rx="3"/>
+            <rect x="36" y="65" width="30" height="28" fill="#0284c7"/>
+            <rect x="36" y="105" width="30" height="28" fill="#334155"/>
+            <rect x="36" y="145" width="30" height="28" fill="#10b981"/>
+            <!-- CPU Socket (Left/Center) -->
+            <rect x="175" y="95" width="105" height="105" rx="6" fill="#cbd5e1" stroke="#64748b" stroke-width="4"/>
+            <rect x="192" y="112" width="71" height="71" fill="#475569"/>
+            <text x="227" y="152" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="Inter">Socket</text>
+            <!-- RAM Slots (Top/Right vertical blue) -->
+            <rect x="320" y="42" width="16" height="135" fill="#0ea5e9" rx="2"/>
+            <rect x="346" y="42" width="16" height="135" fill="#0ea5e9" rx="2"/>
+            <rect x="372" y="42" width="16" height="135" fill="#0284c7" rx="2"/>
+            <!-- 24-pin ATX power -->
+            <rect x="405" y="60" width="22" height="95" fill="#0284c7" stroke="#e0f2fe" stroke-width="1"/>
+            <!-- PCIe Slots (bottom) -->
+            <rect x="175" y="220" width="190" height="18" fill="#0284c7" rx="2"/>
+            <rect x="175" y="252" width="95" height="14" fill="#38bdf8" rx="2"/>
+            <!-- SATA Ports (Bottom Right) -->
+            <rect x="465" y="205" width="38" height="20" fill="#38bdf8" rx="2"/>
+            <rect x="510" y="205" width="38" height="20" fill="#38bdf8" rx="2"/>
+            <rect x="465" y="232" width="38" height="20" fill="#0ea5e9" rx="2"/>
+            <rect x="510" y="232" width="38" height="20" fill="#0ea5e9" rx="2"/>
+            <!-- Labels & Arrows -->
+            <!-- Top label -> RAM -->
+            <line x1="450" y1="35" x2="388" y2="85" stroke="#d946ef" stroke-width="4"/>
+            <rect x="445" y="18" width="120" height="28" rx="6" fill="#0f172a" stroke="#d946ef" stroke-width="2"/>
+            <text x="505" y="36" text-anchor="middle" fill="#f5d0fe" font-size="12" font-weight="bold" font-family="Inter">Top Label</text>
+            <!-- Left label -> CPU -->
+            <line x1="120" y1="255" x2="185" y2="175" stroke="#d946ef" stroke-width="4"/>
+            <rect x="45" y="252" width="120" height="28" rx="6" fill="#0f172a" stroke="#d946ef" stroke-width="2"/>
+            <text x="105" y="270" text-anchor="middle" fill="#f5d0fe" font-size="12" font-weight="bold" font-family="Inter">Left Label</text>
+            <!-- Right label -> SATA -->
+            <line x1="505" y1="265" x2="505" y2="232" stroke="#d946ef" stroke-width="4"/>
+            <rect x="445" y="264" width="120" height="28" rx="6" fill="#0f172a" stroke="#d946ef" stroke-width="2"/>
+            <text x="505" y="282" text-anchor="middle" fill="#f5d0fe" font-size="12" font-weight="bold" font-family="Inter">Right Label (SATA)</text>
+          </svg>
+        </div>
+      `,
+      q25: () => `
+        <div class="flex flex-col items-center">
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-2 font-bold">المنافذ الخلفية الأربعة بالترتيب من اليسار إلى اليمين:</p>
+          <svg viewBox="0 0 600 130" class="w-full max-w-xl rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-900">
+            <!-- 1. HDMI -->
+            <g transform="translate(30,28)">
+              <polygon points="10,12 90,12 90,36 78,48 22,48 10,36" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
+              <rect x="24" y="24" width="52" height="8" fill="#fbbf24" rx="2"/>
+              <text x="50" y="75" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="bold" font-family="Inter">Port 1</text>
+            </g>
+            <!-- 2. DisplayPort -->
+            <g transform="translate(175,28)">
+              <polygon points="10,12 90,12 90,48 24,48 10,34" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
+              <rect x="26" y="24" width="48" height="8" fill="#fbbf24" rx="2"/>
+              <text x="50" y="75" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="bold" font-family="Inter">Port 2</text>
+            </g>
+            <!-- 3. USB-C -->
+            <g transform="translate(320,28)">
+              <rect x="18" y="18" width="64" height="24" rx="12" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
+              <rect x="30" y="28" width="40" height="4" fill="#e2e8f0" rx="2"/>
+              <text x="50" y="75" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="bold" font-family="Inter">Port 3</text>
+            </g>
+            <!-- 4. LAN (RJ-45) -->
+            <g transform="translate(465,28)">
+              <rect x="20" y="8" width="60" height="44" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
+              <rect x="35" y="42" width="30" height="10" fill="#0f172a"/>
+              <line x1="28" y1="16" x2="28" y2="26" stroke="#fbbf24" stroke-width="2"/>
+              <line x1="36" y1="16" x2="36" y2="26" stroke="#fbbf24" stroke-width="2"/>
+              <line x1="44" y1="16" x2="44" y2="26" stroke="#fbbf24" stroke-width="2"/>
+              <line x1="52" y1="16" x2="52" y2="26" stroke="#fbbf24" stroke-width="2"/>
+              <line x1="60" y1="16" x2="60" y2="26" stroke="#fbbf24" stroke-width="2"/>
+              <line x1="68" y1="16" x2="68" y2="26" stroke="#fbbf24" stroke-width="2"/>
+              <text x="50" y="75" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="bold" font-family="Inter">Port 4</text>
+            </g>
+          </svg>
+        </div>
+      `,
+      q28: () => `
+        <div class="flex flex-col items-center">
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-2 font-bold">رسم توضيحي للكابلات من A إلى F:</p>
+          <svg viewBox="0 0 660 140" class="w-full max-w-2xl rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-900">
+            <!-- A: Mini DisplayPort -->
+            <g transform="translate(15,28)">
+              <text x="40" y="0" text-anchor="middle" fill="#fbbf24" font-size="18" font-weight="bold" font-family="Inter">A</text>
+              <polygon points="18,22 62,22 62,48 26,48 18,40" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+              <rect x="28" y="32" width="24" height="5" fill="#0f172a"/>
+              <text x="40" y="72" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter">Small video</text>
+            </g>
+            <!-- B: USB-A -->
+            <g transform="translate(120,28)">
+              <text x="40" y="0" text-anchor="middle" fill="#fbbf24" font-size="18" font-weight="bold" font-family="Inter">B</text>
+              <rect x="12" y="24" width="56" height="24" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+              <rect x="16" y="28" width="48" height="8" fill="#ffffff"/>
+              <text x="40" y="72" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter">Rect flat</text>
+            </g>
+            <!-- C: RJ-45 -->
+            <g transform="translate(225,28)">
+              <text x="40" y="0" text-anchor="middle" fill="#fbbf24" font-size="18" font-weight="bold" font-family="Inter">C</text>
+              <rect x="18" y="18" width="44" height="36" rx="4" fill="#cbd5e1" fill-opacity="0.3" stroke="#e2e8f0" stroke-width="2"/>
+              <rect x="26" y="22" width="4" height="14" fill="#fbbf24"/>
+              <rect x="33" y="22" width="4" height="14" fill="#22c55e"/>
+              <rect x="40" y="22" width="4" height="14" fill="#f97316"/>
+              <rect x="47" y="22" width="4" height="14" fill="#38bdf8"/>
+              <text x="40" y="72" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter">Clear clip</text>
+            </g>
+            <!-- D: DVI -->
+            <g transform="translate(330,28)">
+              <text x="40" y="0" text-anchor="middle" fill="#fbbf24" font-size="18" font-weight="bold" font-family="Inter">D</text>
+              <polygon points="8,18 72,18 66,52 14,52" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+              <rect x="16" y="32" width="12" height="4" fill="#e2e8f0"/>
+              <circle cx="38" cy="28" r="2" fill="#e2e8f0"/><circle cx="46" cy="28" r="2" fill="#e2e8f0"/><circle cx="54" cy="28" r="2" fill="#e2e8f0"/>
+              <circle cx="38" cy="36" r="2" fill="#e2e8f0"/><circle cx="46" cy="36" r="2" fill="#e2e8f0"/><circle cx="54" cy="36" r="2" fill="#e2e8f0"/>
+              <circle cx="38" cy="44" r="2" fill="#e2e8f0"/><circle cx="46" cy="44" r="2" fill="#e2e8f0"/><circle cx="54" cy="44" r="2" fill="#e2e8f0"/>
+              <text x="40" y="72" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter">Multi-pin</text>
+            </g>
+            <!-- E: HDMI -->
+            <g transform="translate(435,28)">
+              <text x="40" y="0" text-anchor="middle" fill="#fbbf24" font-size="18" font-weight="bold" font-family="Inter">E</text>
+              <polygon points="12,24 68,24 68,40 58,48 22,48 12,40" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+              <rect x="22" y="32" width="36" height="5" fill="#fbbf24"/>
+              <text x="40" y="72" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter">Trapezoid</text>
+            </g>
+            <!-- F: Power Cable -->
+            <g transform="translate(540,28)">
+              <text x="40" y="0" text-anchor="middle" fill="#fbbf24" font-size="18" font-weight="bold" font-family="Inter">F</text>
+              <rect x="18" y="18" width="44" height="36" rx="3" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+              <rect x="26" y="28" width="6" height="14" fill="#cbd5e1"/>
+              <rect x="48" y="28" width="6" height="14" fill="#cbd5e1"/>
+              <rect x="37" y="22" width="6" height="10" fill="#cbd5e1"/>
+              <text x="40" y="72" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Inter">3-prong AC</text>
+            </g>
+          </svg>
+        </div>
+      `,
+      q32: () => `
+        <div class="ltr-text max-w-lg mx-auto bg-white text-slate-900 rounded-lg border border-slate-300 shadow-sm overflow-hidden text-xs font-en">
+          <div class="bg-slate-100 px-3 py-1.5 border-b border-slate-300 font-semibold flex justify-between">
+            <span>Device Manager</span><span class="text-slate-400">— □ ×</span>
+          </div>
+          <div class="p-3 space-y-1 font-mono text-[11px]">
+            <div>▸ Audio inputs and outputs</div>
+            <div>▸ Computer</div>
+            <div>▸ Disk drives</div>
+            <div>▸ Display adapters</div>
+            <div>▸ Imaging devices</div>
+            <div class="font-bold">▾ Other devices</div>
+            <div class="pl-5 flex items-center gap-1.5 bg-sky-100 text-sky-900 px-2 py-1 rounded">
+              <span class="text-amber-500 font-bold">⚠</span>
+              <span>600dpi USB Scanner</span>
+            </div>
+            <div>▸ Ports (COM &amp; LPT)</div>
+            <div>▸ Print queues</div>
+            <div>▸ Universal Serial Bus controllers</div>
+          </div>
+        </div>
+      `,
+      q39: () => `
+        <div class="ltr-text max-w-xl mx-auto bg-white text-slate-900 rounded-lg border border-slate-300 shadow-sm overflow-hidden text-xs font-en">
+          <div class="bg-slate-100 px-3 py-1.5 border-b border-slate-300 font-semibold flex justify-between">
+            <span>Task Manager</span><span class="text-slate-400">— □ ×</span>
+          </div>
+          <div class="flex border-b border-slate-200 bg-slate-50 text-[11px] font-semibold">
+            <div class="px-3 py-1.5 bg-white border-r border-slate-200 text-sky-600 border-b-2 border-b-sky-500">Processes</div>
+            <div class="px-3 py-1.5 text-slate-500">Performance</div>
+            <div class="px-3 py-1.5 text-slate-500">App history</div>
+            <div class="px-3 py-1.5 text-slate-500">Startup</div>
+            <div class="px-3 py-1.5 text-slate-500">Details</div>
+          </div>
+          <table class="w-full text-[11px]">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-500">
+              <tr><th class="text-left p-2">Name</th><th class="p-2">CPU</th><th class="p-2">Memory</th><th class="p-2">Disk</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-b"><td class="p-2">▸ Google Chrome (45)</td><td class="text-center bg-amber-50">0.1%</td><td class="text-center bg-amber-200 font-bold">1,657.3 MB</td><td class="text-center">0.1 MB/s</td></tr>
+              <tr class="border-b bg-sky-50 font-semibold"><td class="p-2">▸ Microsoft Edge (8)</td><td class="text-center">0%</td><td class="text-center bg-amber-100">93.1 MB</td><td class="text-center">0 MB/s</td></tr>
+              <tr class="border-b"><td class="p-2">▸ Microsoft PowerPoint (2)</td><td class="text-center">0%</td><td class="text-center">76.0 MB</td><td class="text-center">0 MB/s</td></tr>
+              <tr><td class="p-2">▸ Windows Explorer</td><td class="text-center">0%</td><td class="text-center">47.6 MB</td><td class="text-center">0 MB/s</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `,
+      q43: () => `
+        <div class="flex flex-col items-center">
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-2 font-bold">شريط مهام ويندوز (System Tray) — لاحظ أيقونة الكرة الأرضية عليها علامة الحظر:</p>
+          <div class="ltr-text bg-[#202020] text-white px-5 py-4 rounded-xl border border-slate-700 inline-flex items-center gap-4 text-lg shadow-inner">
+            <span class="opacity-70" title="OneDrive">☁️</span>
+            <span class="opacity-70" title="Security">🛡️</span>
+            <span class="opacity-70" title="Battery">🔋</span>
+            <span class="px-2 py-1 rounded border-2 border-dashed border-amber-400 bg-slate-800 relative" title="Network Icon">
+              🌐<span class="text-rose-500 text-xs font-bold absolute -bottom-1 -right-0.5 bg-white rounded-full leading-none px-0.5">⊘</span>
+            </span>
+            <span class="opacity-70" title="Sound">🔊</span>
+            <span class="text-xs text-slate-300 border-l border-slate-600 pl-3 font-en">10:45 AM</span>
+          </div>
+        </div>
+      `,
+      q47: () => `
+        <div class="flex flex-col items-center">
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-2 font-bold">داخل جهاز الكمبيوتر المكتبي (PC Case Interior):</p>
+          <svg viewBox="0 0 500 280" class="w-full max-w-lg rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-900">
+            <!-- Case frame -->
+            <rect x="20" y="15" width="460" height="250" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="4"/>
+            <!-- Motherboard -->
+            <rect x="45" y="35" width="240" height="175" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+            <!-- B: CPU Fan/Heatsink -->
+            <circle cx="155" cy="95" r="34" fill="#334155" stroke="#94a3b8" stroke-width="3"/>
+            <circle cx="155" cy="95" r="12" fill="#0f172a"/>
+            <!-- C: RAM Slots -->
+            <rect x="225" y="55" width="10" height="75" fill="#475569"/>
+            <rect x="242" y="55" width="10" height="75" fill="#475569"/>
+            <!-- A: GPU -->
+            <rect x="55" y="150" width="160" height="24" rx="3" fill="#475569" stroke="#cbd5e1" stroke-width="1"/>
+            <!-- PSU bottom left -->
+            <rect x="45" y="218" width="130" height="38" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+            <!-- D: Storage Bays -->
+            <rect x="330" y="200" width="120" height="55" fill="#334155" stroke="#64748b" stroke-width="2"/>
+            <rect x="342" y="212" width="96" height="12" fill="#94a3b8"/>
+            <rect x="342" y="232" width="96" height="12" fill="#94a3b8"/>
+            <!-- Labels -->
+            <circle cx="135" cy="162" r="14" fill="#f59e0b"/><text x="135" y="167" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="bold">A</text>
+            <circle cx="155" cy="95" r="14" fill="#f59e0b"/><text x="155" y="100" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="bold">B</text>
+            <circle cx="240" cy="92" r="14" fill="#f59e0b"/><text x="240" y="97" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="bold">C</text>
+            <circle cx="390" cy="227" r="14" fill="#f59e0b"/><text x="390" y="232" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="bold">D</text>
+          </svg>
+        </div>
+      `,
+      q50: () => `
+        <div class="ltr-text max-w-md mx-auto bg-white text-slate-900 rounded-xl border border-slate-300 p-4 font-en shadow-sm">
+          <div class="text-sm font-bold mb-3">System &gt; Display</div>
+          <div class="bg-slate-100 rounded-lg p-5 flex items-center justify-center gap-1 mb-3 border border-slate-200">
+            <div class="w-28 h-20 bg-orange-600 text-white rounded flex items-center justify-center text-2xl font-bold shadow">1</div>
+            <div class="w-28 h-20 bg-slate-300 text-slate-700 rounded flex items-center justify-center text-2xl font-bold">2</div>
+          </div>
+          <div class="flex justify-end items-center gap-2 text-xs">
+            <span class="px-3 py-1 border border-slate-300 rounded bg-slate-50">Identify</span>
+            <span class="px-3 py-1 border-2 border-sky-500 rounded bg-sky-50 text-sky-800 font-semibold">[ Select display mode ▾ ]</span>
+          </div>
+        </div>
+      `,
+      q52: () => `
+        <div class="ltr-text max-w-xl mx-auto bg-white text-slate-900 rounded-lg border border-slate-300 shadow-sm overflow-hidden text-xs font-en">
+          <div class="bg-slate-100 px-3 py-1.5 border-b border-slate-300 font-semibold">Advanced Security Settings for Test.docx</div>
+          <div class="p-3">
+            <div class="text-[11px] mb-2"><strong>Name:</strong> E:\\Test.docx &nbsp;|&nbsp; <strong>Owner:</strong> Company Pro</div>
+            <table class="w-full text-[11px] border border-slate-200">
+              <thead class="bg-slate-100 border-b">
+                <tr><th class="text-left p-1.5">Principal</th><th class="text-left p-1.5">Type</th><th class="text-left p-1.5">Access</th><th class="text-left p-1.5">Inherited from</th></tr>
+              </thead>
+              <tbody>
+                <tr class="bg-rose-50 border-b font-semibold text-rose-900">
+                  <td class="p-1.5">John Douglas (RAINBOWRA\\douglasj)</td>
+                  <td class="p-1.5"><span class="px-1.5 py-0.5 rounded border border-rose-500 bg-rose-100">Deny</span></td>
+                  <td class="p-1.5">Read &amp; execute</td>
+                  <td class="p-1.5">None</td>
+                </tr>
+                <tr class="border-b"><td class="p-1.5">Administrators</td><td class="p-1.5">Allow</td><td class="p-1.5">Full control</td><td class="p-1.5">E:\\</td></tr>
+                <tr class="border-b"><td class="p-1.5">SYSTEM</td><td class="p-1.5">Allow</td><td class="p-1.5">Full control</td><td class="p-1.5">E:\\</td></tr>
+                <tr class="border-b"><td class="p-1.5">Authenticated Users</td><td class="p-1.5">Allow</td><td class="p-1.5">Modify</td><td class="p-1.5">E:\\</td></tr>
+                <tr><td class="p-1.5">Users</td><td class="p-1.5">Allow</td><td class="p-1.5">Read &amp; execute</td><td class="p-1.5">E:\\</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `,
+      q60: () => `
+        <div class="ltr-text grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-lg mx-auto font-en">
+          <div class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl p-3 flex flex-col items-center gap-1">
+            <span class="text-3xl text-amber-500">⚠️</span>
+            <span class="text-xs font-bold">A</span>
+          </div>
+          <div class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl p-3 flex flex-col items-center gap-1">
+            <span class="text-3xl text-sky-500">❓</span>
+            <span class="text-xs font-bold">B</span>
+          </div>
+          <div class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl p-3 flex flex-col items-center gap-1">
+            <span class="text-3xl text-slate-500">⬇️</span>
+            <span class="text-xs font-bold">C</span>
+          </div>
+          <div class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl p-3 flex flex-col items-center gap-1">
+            <span class="text-3xl text-rose-500">❌</span>
+            <span class="text-xs font-bold">D</span>
+          </div>
+        </div>
+      `
+    };
+
+    /**
+     * =========================================================================
+     * 2. QUESTION BANK (45+ Verified Questions from CCST_Technicians.pdf)
+     *    Types: 'single', 'multi', 'tf', 'match'
+     * =========================================================================
+     */
+    const QUESTION_BANK = [
+      {
+        id: 'Q1', category: 'AI & Ethics', type: 'tf',
+        text: 'You consider using AI to find solutions to common Help Desk issues at your company.\nFor each statement about AI, select True or False.',
+        statements: [
+          { text: 'Predictive AI uses historical data to forecast future outcomes.', answer: 'True' },
+          { text: 'Generative AI creates new content based on trained, unstructured data.', answer: 'True' },
+          { text: 'Generative AI is more reliable than predictive AI.', answer: 'False' }
+        ],
+        hint: 'تذكّر أن الذكاء الاصطناعي التوليدي (Generative) قد يهلوس أحيانًا بمعلومات غير دقيقة، لذلك لا يعتبر دائمًا أكثر موثوقية من التنبؤي (Predictive).',
+        hintEn: 'Remember that generative AI can occasionally hallucinate inaccurate info, so it is not inherently more reliable than predictive AI.',
+        explanation: 'الذكاء الاصطناعي التنبؤي (Predictive AI) يعتمد على البيانات التاريخية لتوقع النتائج المستقبلية (صحيح). الذكاء التوليدي (Generative AI) ينشئ محتوى جديدًا من بيانات ضخمة (صحيح). لكنه ليس أكثر موثوقية دائمًا لأنه قد ينتج إجابات غير دقيقة (خطأ).'
+      },
+      {
+        id: 'Q2', category: 'Networking', type: 'multi', choose: 2,
+        text: 'An office uses a DHCP server for all computers on the network. A user calls to report problems connecting to the network. You discover that the computer has been configured with a manual IP address. Which two possible negative effects could this have? (Choose 2.)',
+        options: [
+          'The PC may experience a failed ping test to its own IP.',
+          'Another user might lose network connectivity.',
+          'The PC may connect to a different DHCP server.',
+          'The PC may lose complete access to the network.'
+        ],
+        answer: [1, 3],
+        hint: 'تعيين IP يدوي داخل شبكة تستخدم DHCP قد يسبب تعارضًا في العناوين (IP Conflict) مع جهاز آخر أو يمنع الجهاز من الاتصال بالشبكة.',
+        hintEn: 'Assigning a manual IP on a DHCP network can cause an IP conflict, knocking another user or the PC itself off the network.',
+        explanation: 'عند ضبط IP يدوي داخل نطاق DHCP قد يحدث تعارض (IP Conflict) مما قد يؤدي لفقدان مستخدم آخر اتصاله بالشبكة (B)، وكذلك قد يفقد هذا الجهاز نفسه الاتصال الكامل بالشبكة (D).'
+      },
+      {
+        id: 'Q3', category: 'Hardware', type: 'match', visual: 'q3',
+        text: 'A customer purchased a new motherboard for a desktop computer. Identify the installation location of the three components shown by the arrows in the motherboard image.',
+        pairs: [
+          { label: 'Top label (Blue vertical slots)', answer: 'RAM' },
+          { label: 'Left label (Center square socket)', answer: 'CPU' },
+          { label: 'Right label (SATA ports)', answer: 'Internal Disk Drive' }
+        ],
+        choices: ['CPU', 'RAM', 'Expansion Card', 'Internal Disk Drive'],
+        hint: 'الشقوق الطولية الزرقاء بجانب المقبس مخصصة للذاكرة، والمقبس المربع في المنتصف مخصص للمعالج، ومنافذ SATA مخصصة لوحدات التخزين.',
+        hintEn: 'Long vertical blue slots hold memory (RAM), the central square socket holds the CPU, and SATA ports connect storage drives.',
+        explanation: 'السهم العلوي يشير إلى شقوق الرام (RAM)، السهم الأيسر يشير إلى مقبس المعالج (CPU Socket)، والسهم الأيمن يشير إلى منافذ SATA لتوصيل الأقراص الصلبة الداخلية (Internal Disk Drive).'
+      },
+      {
+        id: 'Q4', category: 'Security', type: 'single',
+        text: 'You are a help desk technician at Healthy Eats. An end user calls via telephone claiming to be Jane Doe with the Accounting Department who forgot her password and has an urgent payroll deadline. What should you do?',
+        options: [
+          'Reset the password because Jane Doe has to process payroll immediately.',
+          "Request Jane Doe's call back number so that you can reset the password and call Jane Doe back to verify.",
+          "Call Jane Doe's manager using their company number to verify Jane Doe's needs and identity.",
+          'Ask Jane Doe for their email address so that you can email them to verify identity.'
+        ],
+        answer: 2,
+        hint: 'احذر من الهندسة الاجتماعية (Social Engineering) والاستعجال الكاذب! يجب دائمًا التحقق من الهوية عبر قناة موثوقة مسجلة في الشركة.',
+        hintEn: 'Beware of social engineering urgency! Always verify identity out-of-band using an official company contact.',
+        explanation: 'الإجراء الأمني الصحيح هو الاتصال بمدير الموظفة باستخدام رقم الشركة الرسمي للتحقق من هويتها وطلبها. إعادة تعيين كلمة المرور فورًا أو الاعتماد على رقم/إيميل يعطيه المتصل يعد ثغرة أمنية خطيرة.'
+      },
+      {
+        id: 'Q5', category: 'Hardware Safety', type: 'match',
+        text: 'You are adding a new solid state drive (SSD) to a customer\'s desktop computer. Complete the safety procedures to prevent electrical shock and electrostatic discharge (ESD).',
+        pairs: [
+          { label: 'Ensure that the computer remains...', answer: 'Plugged into a grounded outlet and turned off the power supply' },
+          { label: 'Discharge static electricity by...', answer: 'Touching the metal chassis' },
+          { label: 'Be sure to ground yourself ___ touching and installing the new SSD.', answer: 'Before' }
+        ],
+        choices: [
+          'Plugged into a grounded outlet and turned off the power supply',
+          'Plugged into an ungrounded outlet and turned on',
+          'Touching the metal chassis',
+          'Standing barefoot on carpet',
+          'Before',
+          'After'
+        ],
+        hint: 'تفريغ الشحنات الكهربائية الساكنة (ESD) يتم بملامسة الجزء المعدني للجهاز قبل لمس أي مكون داخلي.',
+        hintEn: 'Discharge static electricity (ESD) by touching the unpainted metal chassis before handling internal components.',
+        explanation: 'للحماية من الصدمات والشحنات الساكنة: يجب إطفاء مزود الطاقة مع بقائه متصلًا بمقبس مؤرض (Grounded)، وتفريغ الشحنة بلمس الهيكل المعدني (Metal chassis)، وذلك قبل (Before) لمس الـ SSD.'
+      },
+      {
+        id: 'Q6', category: 'Security', type: 'single',
+        text: 'A customer support representative receives an email from a client containing their full name, address, and credit card details. Which action should the representative take?',
+        options: [
+          'Print the message and personally deliver it to the accounting department.',
+          'Store the data in encrypted storage.',
+          'Openly share the information with the accounting department.',
+          'Store the data on a personal device.'
+        ],
+        answer: 1,
+        hint: 'بيانات البطاقات الائتمانية والمعلومات الشخصية الحساسة تحتاج إلى حماية رقمية تمنع قراءتها من غير المصرح لهم.',
+        hintEn: 'Sensitive PII and credit card details must be kept encrypted to prevent unauthorized exposure.',
+        explanation: 'يجب تخزين البيانات الحساسة في مساحة تخزين مشفرة (Encrypted storage) لحمايتها من التسريب. طباعتها أو مشاركتها علنًا أو وضعها على جهاز شخصي يعرضها للاختراق.'
+      },
+      {
+        id: 'Q7', category: 'Operating Systems', type: 'single',
+        text: 'You are working from home over a weekend to resolve tickets. A user issue requires you to access their Windows 11 computer in the home office. The machine is available, but the user is not present. Which remote access application is best suited?',
+        options: [
+          'Virtual Network Computing',
+          'Remote Desktop',
+          'Remote Assistance',
+          'Remote Management'
+        ],
+        answer: 1,
+        hint: 'المستخدم غير متواجد أمام الجهاز، وتحتاج إلى أداة مدمجة في ويندوز تسمح بالدخول المباشر دون موافقة لحظية من المستخدم.',
+        hintEn: 'Since the user is absent, choose the built-in Windows tool designed for unattended remote access.',
+        explanation: 'أداة Remote Desktop (RDP) هي الأنسب للدخول إلى جهاز ويندوز بدون وجود المستخدم (Unattended access). أما Remote Assistance فتتطلب وجود المستخدم لقبول الطلب.'
+      },
+      {
+        id: 'Q8', category: 'Security', type: 'single',
+        text: 'A user is trying to install a productivity application downloaded from the vendor\'s website. A User Account Control (UAC) prompt asks for administrator credentials, which they do not have. What should you do?',
+        options: [
+          'Tell the user to submit an IT ticket to get approval for the application.',
+          'Tell the user to download the application from a 3rd-party Appstore.',
+          'Tell the user to continue with the installation using their user account password.',
+          'Give the user an administrator password to enter in the prompt.'
+        ],
+        answer: 0,
+        hint: 'لا يُسمح أبدًا بإعطاء كلمة مرور المدير (Admin) للمستخدمين العاديين، ويجب اتباع سياسة الموافقات الرسمية.',
+        hintEn: 'Never share admin credentials with end users; follow the formal IT approval ticket process.',
+        explanation: 'الإجراء السليم هو الطلب من المستخدم فتح تذكرة دعم فني (IT ticket) للحصول على موافقة وتثبيت البرنامج بشكل رسمي وآمن.'
+      },
+      {
+        id: 'Q9', category: 'Applications', type: 'single',
+        text: 'A user needs assistance configuring Microsoft Teams so that it will start automatically. Which category in Teams should the user select?',
+        options: ['Notifications and activity', 'Accounts and orgs', 'General', 'Accessibility'],
+        answer: 2,
+        hint: 'إعدادات التشغيل التلقائي مع بدء النظام توجد دائمًا في القسم الرئيسي العام للإعدادات.',
+        hintEn: 'The auto-start option in Microsoft Teams is located under the main General settings category.',
+        explanation: 'خيار التشغيل التلقائي (Auto-start application) في Microsoft Teams موجود داخل قسم General في الإعدادات.'
+      },
+      {
+        id: 'Q10', category: 'Networking', type: 'single',
+        text: 'A help desk technician is assisting a customer with setting up access from their Windows computer to a shared company folder. What should the technician do?',
+        options: [
+          'Choose a drive letter and specify the path to the shared folder.',
+          'Disable the antivirus software temporarily.',
+          "Modify the user's account to have administrative privileges.",
+          'Change the network profile to public.'
+        ],
+        answer: 0,
+        hint: 'لربط مجلد مشترك على الشبكة في ويندوز، نستخدم ميزة Map Network Drive.',
+        hintEn: 'To map a network drive in Windows, assign a drive letter and enter the shared folder UNC path.',
+        explanation: 'لإعداد الوصول إلى مجلد مشترك (Map Network Drive)، تقوم باختيار حرف للقرص (Drive letter) وتحديد مسار المجلد المشترك (UNC Path). تعطيل مضاد الفيروسات أو منح صلاحيات مدير ممارسات غير آمنة.'
+      },
+      {
+        id: 'Q11', category: 'Troubleshooting', type: 'single',
+        text: 'You receive a call from a user stating that their webcam stopped working. There have been no operating system updates since it was last working. Which action should you tell the user to perform first?',
+        options: [
+          'Update the webcam driver software.',
+          'Rollback the webcam driver software.',
+          'Check webcam cable for connectivity.',
+          'Check the screen resolution of webcam.'
+        ],
+        answer: 2,
+        hint: 'ابدأ دائمًا بالحلول الأبسط والأكثر احتمالًا (التأكد من التوصيلات الفيزيائية).',
+        hintEn: 'Always check the simplest physical issue first—verify that the cable is properly connected.',
+        explanation: 'أول خطوة في استكشاف الأخطاء (Troubleshooting) هي التحقق من التوصيل الفيزيائي لكابل الكاميرا (Check webcam cable for connectivity) قبل تعديل التعريفات.'
+      },
+      {
+        id: 'Q12', category: 'Troubleshooting', type: 'single',
+        text: 'After defining the problem and gathering detailed information, a technician suspects the most probable cause of a WiFi issue is a misconfiguration in the user\'s network settings. What should the technician do next?',
+        options: [
+          "Implement a plan by changing the user's network settings.",
+          "Document the problem and solution in the company's IT knowledge base.",
+          'Consider the probable cause for the failure by checking whether other users are affected.',
+          'Resolve the issue by restarting the wireless access point.'
+        ],
+        answer: 2,
+        hint: 'قبل تنفيذ أي تغيير، يجب التأكد هل المشكلة فردية أم عامة تؤثر على عدة مستخدمين.',
+        hintEn: 'Before making changes, test your theory by checking if other users are experiencing the same issue.',
+        explanation: 'التحقق مما إذا كان مستخدمون آخرون متأثرين يساعد في تأكيد أو نفي السبب المحتمل للمشكلة قبل البدء في وضع وتنفيذ الحل.'
+      },
+      {
+        id: 'Q13', category: 'Operating Systems', type: 'single',
+        text: 'A customer purchased a 256 GB USB drive to transfer files between macOS (Sonoma) and Windows. They can copy files from Windows to the USB drive, but NOT from macOS to the USB drive. What should they do?',
+        options: [
+          'Defragment the USB drive.',
+          'Run diagnostics on the USB drive to determine if the file system is corrupt.',
+          'Format the USB drive with exFAT file system.',
+          'Return the USB drive for a replacement.'
+        ],
+        answer: 2,
+        hint: 'نظام macOS يقرأ فقط نظام NTFS ولا يكتب عليه افتراضيًا؛ نحتاج لنظام ملفات يعمل بالكتابة والقراءة على النظامين.',
+        hintEn: 'macOS can read NTFS drives but cannot write to them by default; use a cross-platform file system.',
+        explanation: 'غالبًا الفلاشة مهيأة بنظام NTFS الذي يدعمه Windows قراءة وكتابة، بينما يدعمه macOS قراءة فقط. الحل هو تهيئتها بنظام exFAT المتوافق مع النظامين.'
+      },
+      {
+        id: 'Q14', category: 'Networking', type: 'multi', choose: 2,
+        text: 'A network technician runs the ipconfig command on a Windows computer. Which two pieces of information can the technician expect to obtain? (Choose 2.)',
+        options: [
+          'The wireless network SSID.',
+          'The IP address assigned to the computer.',
+          'The firewall settings currently applied.',
+          'The default gateway address configured on the computer.',
+          'The encryption type used by the Wi-Fi network.'
+        ],
+        answer: [1, 3],
+        hint: 'أمر ipconfig يعرض معلومات عنونة IP الأساسية مثل العنوان والبوابة الافتراضية.',
+        hintEn: 'The ipconfig command shows core IP addressing details such as the IP address and default gateway.',
+        explanation: 'أمر ipconfig يعرض عنوان IP المخصص للجهاز (IP Address) وقناع الشبكة الفرعية وعنوان البوابة الافتراضية (Default Gateway). لا يعرض اسم شبكة الواي فاي أو إعدادات الجدار الناري.'
+      },
+      {
+        id: 'Q15', category: 'Security', type: 'multi', choose: 2,
+        text: 'While a user was on vacation for 30 days, the company established a requirement for Multi-Factor Authentication (MFA). Now the user cannot log in. Which two actions could resolve the problem? (Choose 2.)',
+        options: [
+          'Tell the user to add a phone number to their account for SMS validation.',
+          "Tell the user to install the company's authenticator app.",
+          "Set the user's password to never expire.",
+          'Tell the user to change their password to one that meets complexity requirements.',
+          "Unlock the user's account."
+        ],
+        answer: [0, 1],
+        hint: 'المشكلة ليست في كلمة المرور نفسها بل في عدم تفعيل عامل المصادقة الثاني (MFA).',
+        hintEn: 'The issue is missing MFA enrollment, not the password—set up SMS validation or an authenticator app.',
+        explanation: 'لإكمال تسجيل الدخول مع تفعيل MFA، يجب على المستخدم إضافة رقم هاتف للتحقق عبر SMS (A) أو تثبيت تطبيق المصادقة الخاص بالشركة Authenticator app (B).'
+      },
+      {
+        id: 'Q17', category: 'Operating Systems', type: 'single',
+        text: 'A Mac user accidentally clicked "Deny" on an app permissions prompt and now cannot open the app. Which feature should they use to grant the necessary permissions?',
+        options: ['Passwords > Security Permissions', 'Desktop & Dock', 'Users & Groups > Add Group', 'Privacy and Security'],
+        answer: 3,
+        hint: 'في نظام macOS، كل أذونات التطبيقات (الكاميرا، المايك، الملفات...) توجد في إعدادات الخصوصية والأمان.',
+        hintEn: 'On macOS, app permissions can be re-enabled under System Settings > Privacy and Security.',
+        explanation: 'يمكن تعديل أذونات التطبيقات في macOS من خلال System Settings ثم Privacy and Security.'
+      },
+      {
+        id: 'Q18', category: 'Documentation', type: 'tf',
+        text: 'Select True if the statement is considered a professional best practice for creating technical documentation, and False if it is not.',
+        statements: [
+          { text: 'Including visuals is unnecessary, as most documentation is meant for other IT professionals.', answer: 'False' },
+          { text: 'You should keep all previous documentation materials, problems and solutions.', answer: 'True' },
+          { text: 'While generative AI can provide information on new technologies, you should check its work before including it in formal documentation.', answer: 'True' }
+        ],
+        hint: 'الصور التوضيحية مفيدة جدًا للجميع حتى الفنيين، ومخرجات الذكاء الاصطناعي يجب مراجعتها دائمًا.',
+        hintEn: 'Visuals help even IT pros, keep historical docs for reference, and always verify AI-generated content.',
+        explanation: 'الرسوم والصور ضرورية لتسهيل الفهم (لذلك العبارة الأولى False). الاحتفاظ بسجل التوثيق القديم ومراجعة مخرجات AI قبل نشرها ممارستان احترافيتان صحيحتان (True).'
+      },
+      {
+        id: 'Q19', category: 'Security', type: 'single',
+        text: 'You receive an email request for personal information. To avoid a social engineering attempt, which step should you take?',
+        options: [
+          'Share personal information and inform the IT department.',
+          'Ask your colleague if they know the person requesting the information.',
+          "Use company approved methods to confirm the sender's identity.",
+          'Reply to the email, asking the sender the reason for requesting the information.'
+        ],
+        answer: 2,
+        hint: 'لا ترد على البريد المشبوه نفسه؛ استخدم وسيلة رسمية معتمدة من الشركة للتأكد.',
+        hintEn: 'Never reply directly to a suspicious email; verify the sender using company-approved methods.',
+        explanation: 'استخدام الطرق المعتمدة من الشركة (مثل الاتصال برقم رسمي داخلي) للتحقق من هوية المرسل هو الطريقة الآمنة لتجنب هجمات الهندسة الاجتماعية.'
+      },
+      {
+        id: 'Q20', category: 'Privacy & PII', type: 'multi', choose: 3,
+        text: 'Which three pieces of information would be considered Personally Identifiable Information (PII)? (Choose 3.)',
+        options: ['Email Address', 'Date of Birth', 'Fingerprint', 'Gender', 'Marital Status', 'Race'],
+        answer: [0, 1, 2],
+        hint: 'ابحث عن المعلومات التي يمكن استخدامها لتحديد هوية شخص معين بشكل مباشر وفريد.',
+        hintEn: 'Select data points that can directly and uniquely identify an individual.',
+        explanation: 'البريد الإلكتروني (Email Address)، تاريخ الميلاد (Date of Birth)، وبصمة الإصبع (Fingerprint) كلها تعتبر PII لأنها تحدد هوية الفرد.'
+      },
+      {
+        id: 'Q22', category: 'Security', type: 'single',
+        text: 'Why does a company use Mobile Device Management (MDM)?',
+        options: [
+          'To authenticate users using an authenticator app on a mobile device.',
+          "To track the user's location when at work or traveling for business.",
+          'To ensure that mobile devices comply with company policy before accessing the network.',
+          "To allow the company to access the user's personal data."
+        ],
+        answer: 2,
+        hint: 'هدف MDM هو حماية شبكة الشركة بالتأكد من أن الأجهزة المحمولة تلتزم بسياسات الأمان.',
+        hintEn: 'MDM enforces security policy compliance on mobile devices before granting network access.',
+        explanation: 'تُستخدم أنظمة إدارة الأجهزة المحمولة (MDM) لضمان امتثال الأجهزة لسياسات الأمان الخاصة بالشركة قبل السماح لها بالوصول إلى الشبكة والبيانات.'
+      },
+      {
+        id: 'Q23', category: 'Security', type: 'single',
+        text: 'Password rules:\n- 8 to 15 characters\n- Must contain lowercase letters\n- Must contain at least 2 numbers\n- Must begin and end with a letter\n- Allowed special chars: (-), (_), (#), (@)\nWhich password meets ALL guidelines?',
+        options: ['j546hlGg', 'ywm546q', 'mkn546#f', 'dkku546@'],
+        answer: 2,
+        hint: 'تحقق من طول كلمة المرور (8 على الأقل) وأنها تبدأ وتنتهي بحرف.',
+        hintEn: 'Check length (at least 8 characters) and ensure it both starts and ends with a letter.',
+        explanation: 'كلمة mkn546#f هي الوحيدة التي طولها 8 أحرف، بها أحرف صغيرة و3 أرقام، وتبدأ وتنتهي بحرف، وتستخدم الرمز المسموح (#). (ywm546q قصيرة 7 أحرف، وdkku546@ تنتهي برمز).'
+      },
+      {
+        id: 'Q24', category: 'Troubleshooting', type: 'match',
+        text: 'Match the first four key steps of the problem-solving process to their correct order (1 to 4):',
+        pairs: [
+          { label: 'Step 1', answer: 'Define the problem.' },
+          { label: 'Step 2', answer: 'Gather detailed information.' },
+          { label: 'Step 3', answer: 'Identify a probable cause of failure.' },
+          { label: 'Step 4', answer: 'Devise a plan to resolve the problem.' }
+        ],
+        choices: [
+          'Define the problem.',
+          'Gather detailed information.',
+          'Identify a probable cause of failure.',
+          'Devise a plan to resolve the problem.'
+        ],
+        hint: 'ابدأ بتحديد المشكلة ثم جمع المعلومات ثم استنتاج السبب ثم وضع خطة الحل.',
+        hintEn: 'Follow the standard order: Define → Gather info → Identify cause → Devise a plan.',
+        explanation: 'الترتيب القياسي لخطوات حل المشكلات هو: 1) تحديد المشكلة، 2) جمع المعلومات، 3) تحديد السبب المحتمل، 4) وضع خطة للحل.'
+      },
+      {
+        id: 'Q25', category: 'Hardware', type: 'match', visual: 'q25',
+        text: 'Identify the four interface types shown in the image from left to right (Port 1 to Port 4):',
+        pairs: [
+          { label: 'Port 1 (Leftmost)', answer: 'HDMI' },
+          { label: 'Port 2', answer: 'DisplayPort' },
+          { label: 'Port 3', answer: 'USB-C' },
+          { label: 'Port 4 (Rightmost)', answer: 'LAN' }
+        ],
+        choices: ['HDMI', 'DisplayPort', 'USB-C', 'LAN', 'DVI-I'],
+        hint: 'الأول متماثل مشطوف الزاويتين السفليتين، والثاني مشطوف زاوية واحدة فقط، والثالث بيضاوي صغير، والرابع منفذ شبكة.',
+        hintEn: 'HDMI is symmetric trapezoid, DisplayPort has one angled corner, USB-C is small oval, and LAN is RJ-45.',
+        explanation: 'الترتيب من اليسار لليمين: HDMI ← DisplayPort ← USB-C ← LAN (RJ-45).'
+      },
+      {
+        id: 'Q26', category: 'Mobile Devices', type: 'tf',
+        text: 'A user has low storage on an iPhone. Select Yes if the action helps increase available storage, or No if it does not.',
+        statements: [
+          { text: 'Offload unused apps.', answer: 'Yes' },
+          { text: 'Empty the Recently Deleted album.', answer: 'Yes' },
+          { text: 'Enable Optimize Photos.', answer: 'Yes' }
+        ],
+        hint: 'جميع هذه الخيارات مدمجة في نظام iOS وتهدف مباشرة لتوفير مساحة تخزين.',
+        hintEn: 'All three of these built-in iOS features directly help free up storage space.',
+        explanation: 'إلغاء تحميل التطبيقات غير المستخدمة (Offload)، إفراغ ألبوم المحذوفات مؤخرًا، وتفعيل تحسين الصور (Optimize Photos) جميعها تحرر مساحة على الـ iPhone.'
+      },
+      {
+        id: 'Q27', category: 'Documentation', type: 'single',
+        text: 'You resolve a customer\'s printing issue. How should you document the incident?',
+        options: [
+          'Printer is now printing. Issue is resolved and customer is happy.',
+          'Printing issue resolved. Ticket Complete.',
+          'Printing issue is resolved. Reinstalled printer drivers and rebooted computer.',
+          'This customer was using the wrong printer and did not know which printer they should use.'
+        ],
+        answer: 2,
+        hint: 'التوثيق الجيد يذكر بوضوح الإجراء التقني الذي حل المشكلة بطريقة مهنية.',
+        hintEn: 'Good documentation objectively states the exact technical action taken to fix the issue.',
+        explanation: 'أفضل توثيق هو ذكر حالة المشكلة والخطوات الفنية الدقيقة التي تمت لحلها (إعادة تثبيت تعريفات الطابعة وإعادة التشغيل).'
+      },
+      {
+        id: 'Q28', category: 'Hardware', type: 'match', visual: 'q28',
+        text: 'Match each connector name to its correct cable label (A–F) shown in the image.',
+        pairs: [
+          { label: 'HDMI', answer: 'E' },
+          { label: 'Mini DisplayPort', answer: 'A' },
+          { label: 'Power Cable', answer: 'F' },
+          { label: 'RJ-45', answer: 'C' },
+          { label: 'USB-A', answer: 'B' }
+        ],
+        choices: ['A', 'B', 'C', 'D', 'E', 'F'],
+        hint: 'D هو كابل DVI متعدد الإبر وغير مستخدم في القائمة.',
+        hintEn: 'Connector D is a multi-pin DVI cable and is not used in the list.',
+        explanation: 'التطابق الصحيح: HDMI = E | Mini DisplayPort = A | Power Cable = F | RJ-45 = C | USB-A = B (والحرف D لكابل DVI غير مستخدم).'
+      },
+      {
+        id: 'Q31', category: 'Virtualization', type: 'single',
+        text: 'Which type of virtualization allows a user to run one or multiple operating systems that are stored remotely on a central server in a data center?',
+        options: ['Network Virtualization', 'Desktop Virtualization', 'Data Virtualization', 'Storage Virtualization'],
+        answer: 1,
+        hint: 'نتحدث هنا عن تشغيل أنظمة سطح مكتب كاملة (Operating Systems) عن بُعد مثل VDI.',
+        hintEn: 'Think of running full remote desktop OS environments hosted in a data center (VDI).',
+        explanation: 'المحاكاة الافتراضية لسطح المكتب (Desktop Virtualization) تتيح للمستخدم تشغيل أنظمة تشغيل مخزنة على خادم مركزي في مركز البيانات.'
+      },
+      {
+        id: 'Q32', category: 'Hardware', type: 'match', visual: 'q32',
+        text: 'A customer cannot scan documents to a Windows laptop. Look at the Device Manager screenshot showing "600dpi USB Scanner" under Other devices.',
+        pairs: [
+          { label: 'What is the problem?', answer: 'The appropriate device drivers are not installed' },
+          { label: 'What should you do in Device Manager to resolve it?', answer: 'Update the driver' }
+        ],
+        choices: [
+          'The scanner is not connected to the correct port',
+          'The appropriate device drivers are not installed',
+          'Disable the device',
+          'Update the driver'
+        ],
+        hint: 'وجود مثلث تحذير أصفر وظهور الجهاز تحت Other devices يعني نقص في التعريف.',
+        hintEn: 'A device listed under "Other devices" with a warning icon typically needs its driver installed/updated.',
+        explanation: 'المشكلة أن التعريفات المناسبة غير مثبتة (Drivers not installed)، والحل من داخل Device Manager هو تحديث التعريف (Update the driver).'
+      },
+      {
+        id: 'Q33', category: 'Operating Systems', type: 'single',
+        text: 'A customer gets an error that their system is low on memory when running video editing software. Which process allows them to locate the available memory?',
+        options: [
+          'Open Command Prompt and type ipconfig/all.',
+          'Open Settings and select the Devices tab.',
+          'Open Task Manager and select the Performance tab.',
+          'Open Event Viewer and select Applications and Services Log.'
+        ],
+        answer: 2,
+        hint: 'في ويندوز، مراقبة استهلاك الرامات المتاحة تتم من مدير المهام.',
+        hintEn: 'In Windows, real-time RAM usage and available memory are found in Task Manager > Performance.',
+        explanation: 'يتم فحص الذاكرة (RAM) المتاحة والمستخدمة عبر فتح Task Manager ثم الانتقال إلى تبويب Performance.'
+      },
+      {
+        id: 'Q36', category: 'Security', type: 'single',
+        text: 'You receive an email with the display name of the company president asking you to log into a link for a survey by end of business. What should you do?',
+        options: [
+          'Check the email address in the signature.',
+          'Click the link in the email to fill out the survey.',
+          'Call the IT department to verify that the email is valid.',
+          "Reply to the sender asking them to verify the email's legitimacy."
+        ],
+        answer: 2,
+        hint: 'استغلال اسم المدير مع استعجال الضغط على رابط هو علامة واضحة على التصيد الاحتيالي (Phishing).',
+        hintEn: 'Urgent executive requests with login links are classic phishing red flags—verify with IT first.',
+        explanation: 'يجب الاتصال بقسم تكنولوجيا المعلومات (IT department) للتحقق من صحة البريد الإلكتروني قبل النقر على أي روابط أو الرد عليه.'
+      },
+      {
+        id: 'Q37', category: 'Help Desk', type: 'single',
+        text: 'Which document outlines a commitment between an organization and a customer, including details of the service and standards the provider must adhere to?',
+        options: ['Key Performance Indicators', 'Service Level Indicator', 'Service Level Agreement', 'Incident Report'],
+        answer: 2,
+        hint: 'هي اتفاقية مستوى الخدمة الرسمية بين المزود والعميل.',
+        hintEn: 'Look for the formal contract defining service standards between provider and customer (SLA).',
+        explanation: 'اتفاقية مستوى الخدمة (SLA - Service Level Agreement) هي الوثيقة الرسمية التي تحدد التزامات ومعايير الخدمة بين الشركة والعميل.'
+      },
+      {
+        id: 'Q39', category: 'Operating Systems', type: 'single', visual: 'q39',
+        text: 'You need to help a Windows user close Microsoft Edge pages that are no longer responding using Task Manager. Which tab allows the user to close a task?',
+        options: ['Processes tab', 'Performance tab', 'App history tab', 'Startup tab'],
+        answer: 0,
+        hint: 'انظر للصورة: التبويب الأول يعرض التطبيقات المفتوحة مثل Google Chrome وMicrosoft Edge.',
+        hintEn: 'Look at the first tab listing running apps like Chrome and Microsoft Edge to click End Task.',
+        explanation: 'تبويب Processes (العمليات) هو المكان الذي يتيح اختيار Microsoft Edge ثم الضغط على End task لإغلاقه.'
+      },
+      {
+        id: 'Q40', category: 'Hardware', type: 'single',
+        text: 'Which action must a service desk technician take to resolve a printer driver failure on a desktop PC?',
+        options: [
+          'Move the driver file to C:\\Windows\\System32.',
+          'Update the device driver software.',
+          'Disconnect and reconnect from the power source.',
+          'Boot the computer in safe mode.'
+        ],
+        answer: 1,
+        hint: 'مشاكل التعريفات (Drivers) تُحل بتحديثها أو إعادة تثبيتها.',
+        hintEn: 'Driver failures are resolved by updating or reinstalling the device driver software.',
+        explanation: 'الحل الصحيح لفشل تعريف الطابعة هو تحديث برنامج التعريف الخاص بالجهاز (Update the device driver software).'
+      },
+      {
+        id: 'Q41', category: 'Operating Systems', type: 'multi', choose: 2,
+        text: 'Which two operating systems support hosting Remote Desktop connections? (Choose 2.)',
+        options: ['Windows 11 Pro', 'Windows 10 Enterprise', 'Windows 11 Home', 'Windows 10 Home'],
+        answer: [0, 1],
+        hint: 'نسخ Home من ويندوز لا تدعم استضافة اتصالات Remote Desktop.',
+        hintEn: 'Windows Home editions cannot host Remote Desktop sessions; only Pro/Enterprise can.',
+        explanation: 'نسخ Windows Pro وEnterprise تدعم Remote Desktop، بينما نسخ Home لا تدعم استضافة جلسات RDP.'
+      },
+      {
+        id: 'Q42', category: 'Networking', type: 'single',
+        text: 'An employee cannot reach URLs on the web, but CAN open a website using its IP address directly.\nIPv4: 192.168.1.130\nDefault Gateway: 192.168.1.1\nDHCP Server: 192.168.1.253\nDNS Server: 192.168.1.254\nWhich IP address should you ping to diagnose the problem?',
+        options: ['192.168.1.253', '192.168.1.254', '192.168.1.1', '192.168.1.130'],
+        answer: 1,
+        hint: 'بما أن المواقع تفتح بالـ IP وتفشل بالاسم (URL)، فالمشكلة في خادم ترجمة الأسماء.',
+        hintEn: 'IP works but domain names (URLs) fail—that points directly to the DNS server IP.',
+        explanation: 'المشكلة متعلقة بنظام DNS. عنوان خادم الـ DNS هو 192.168.1.254، لذا يجب عمل ping عليه للتأكد من الاتصال به.'
+      },
+      {
+        id: 'Q43', category: 'Troubleshooting', type: 'single', visual: 'q43',
+        text: 'A user cannot connect to Office 365 web applications from their Windows 10 computer. Which part of the system tray should they focus on to gather connectivity information?',
+        options: [
+          'The OneDrive cloud icon',
+          'The Windows Security shield icon',
+          'The network / internet icon (globe with restriction symbol)',
+          'The volume / sound icon'
+        ],
+        answer: 2,
+        hint: 'ابحث عن الأيقونة التي تدل على انقطاع الاتصال بالإنترنت.',
+        hintEn: 'Focus on the globe icon with the restriction symbol indicating no internet connection.',
+        explanation: 'أيقونة الشبكة (الكرة الأرضية عليها علامة الحظر ⊘) توضح فورًا عدم وجود اتصال بالإنترنت أو الشبكة.'
+      },
+      {
+        id: 'Q44', category: 'AI & Ethics', type: 'single',
+        text: 'What does the term "transparency" refer to in relation to ethical considerations of Artificial Intelligence (AI)?',
+        options: [
+          'Informing a customer when AI is being used to make a decision that could affect them.',
+          'Implementing controls to prevent inappropriate use.',
+          'Ensuring AI is applied across a wide spectrum of diversity.',
+          'Using privacy controls to ensure personal data usage is allowed.'
+        ],
+        answer: 0,
+        hint: 'الشفافية تعني الوضوح وإخبار المستخدم بالحقائق.',
+        hintEn: 'Transparency means being open and informing customers when AI is used in decisions affecting them.',
+        explanation: 'الشفافية (Transparency) تعني إبلاغ العميل بوضوح عند استخدام الذكاء الاصطناعي في اتخاذ قرار قد يؤثر عليه.'
+      },
+      {
+        id: 'Q46', category: 'Privacy & PII', type: 'single',
+        text: 'Company policy states that all sensitive PII will be removed after 3 months of inactivity. Which data should have been removed?',
+        options: ['Full Name', 'Phone Number', 'Physical Address', 'Email Address'],
+        answer: 2,
+        hint: 'أحد هذه الخيارات يُعد الأكثر حساسية كمعلومة مكانية شخصية.',
+        hintEn: 'According to the sheet key, Physical Address is treated as the sensitive PII to remove.',
+        explanation: 'وفقًا لنموذج الإجابة في الشيت، العنوان الفعلي (Physical Address) هو المعلومة التي يجب حذفها كـ sensitive PII.'
+      },
+      {
+        id: 'Q47', category: 'Hardware', type: 'single', visual: 'q47',
+        text: 'A technician needs to upgrade the CPU of a desktop computer. Looking at the interior image, which letter identifies the component you must remove to locate the CPU?',
+        options: ['A', 'B', 'C', 'D'],
+        answer: 1,
+        hint: 'المعالج يكون دائمًا أسفل المروحة والمشتت الحراري مباشرة.',
+        hintEn: 'The CPU sits directly underneath the CPU fan/heatsink assembly.',
+        explanation: 'الحرف B يشير إلى مروحة التبريد والمشتت الحراري (CPU fan / heatsink) التي يجب إزالتها للوصول إلى المعالج.'
+      },
+      {
+        id: 'Q48', category: 'Networking', type: 'match',
+        text: 'Based on Linux "ip add show" output:\neth0: inet 172.10.47.147/24 brd 172.10.47.255\nAnswer the following:',
+        pairs: [
+          { label: 'What happens if you send a message to 172.10.47.255?', answer: 'The message is sent to all computers on the network' },
+          { label: 'Is 172.10.47.254 on the same network?', answer: 'Yes' },
+          { label: 'What is the IP address of the physical network adapter?', answer: '172.10.47.147' }
+        ],
+        choices: [
+          'The message is sent to all computers on the network',
+          'A reply is sent from the loopback address',
+          'Yes',
+          'No',
+          '127.0.0.1',
+          '172.10.47.255',
+          '172.10.47.147'
+        ],
+        hint: 'العنوان المنتهي بـ 255 في شبكة /24 هو عنوان البث (Broadcast).',
+        hintEn: 'In a /24 subnet, .255 is the broadcast address sent to all hosts on the network.',
+        explanation: '172.10.47.255 هو عنوان البث العام للجميع، و172.10.47.254 في نفس الشبكة (/24)، وعنوان كارت الشبكة الفيزيائي eth0 هو 172.10.47.147.'
+      },
+      {
+        id: 'Q49', category: 'Mobile Devices', type: 'single',
+        text: 'A technician is troubleshooting Wi-Fi issues on a mobile phone. Restarting the phone and router did not work. Which next step should they take?',
+        options: [
+          'Update the OS to the latest version.',
+          'Reset the network settings to default.',
+          'Replace the SIM card.',
+          'Ensure that airplane mode is off.'
+        ],
+        answer: 3,
+        hint: 'ابدأ بالفحص الأبسط قبل عمل إعادة ضبط لإعدادات الشبكة.',
+        hintEn: 'Check the simplest toggle first: make sure Airplane Mode is turned off.',
+        explanation: 'يجب التأكد أولًا من أن وضع الطيران مغلق (Ensure that airplane mode is off) لأنه يعطل جميع الشبكات اللاسلكية.'
+      },
+      {
+        id: 'Q50', category: 'Operating Systems', type: 'single', visual: 'q50',
+        text: 'A user added a second monitor but sees the same image on both screens. They want to view different documents on each monitor. Which display mode should they configure?',
+        options: ['Duplicate these displays', 'Extend these displays', 'Show only on 1', 'Show only on 2'],
+        answer: 1,
+        hint: 'نريد توسيع مساحة سطح المكتب لتمتد على الشاشتين وليس تكرارها.',
+        hintEn: 'Choose the mode that expands your desktop across both monitors for separate windows.',
+        explanation: 'خيار Extend these displays يسمح باستخدام الشاشتين كمساحة عمل واحدة ممتدة وعرض مستندات مختلفة على كل شاشة.'
+      },
+      {
+        id: 'Q52', category: 'Security', type: 'single', visual: 'q52',
+        text: 'John Douglas is unable to view Test.docx on his mapped network drive despite being able to access other files. Look at the Advanced Security Settings screenshot. Which setting was misconfigured?',
+        options: [
+          'Owner is set to Company Pro',
+          'John Douglas entry Type is set to Deny (Read & execute)',
+          'Authenticated Users have Modify access',
+          'Users group has Read & execute inherited from E:\\'
+        ],
+        answer: 1,
+        hint: 'قاعدة NTFS الشهيرة: الرفض الصريح (Explicit Deny) يتغلب دائمًا على السماح (Allow).',
+        hintEn: 'NTFS rule: an explicit Deny permission always overrides Allow permissions.',
+        explanation: 'في الصورة يظهر لحساب John Douglas صلاحية Deny على Read & execute، والرفض الصريح يمنعه من فتح الملف حتى لو كان عضوًا في مجموعة Users المسموح لها.'
+      },
+      {
+        id: 'Q54', category: 'Troubleshooting', type: 'multi', choose: 3,
+        text: 'Which three steps are part of the problem-solving process? (Choose 3.)',
+        options: [
+          'Expand the number of potential causes.',
+          'Create an abstract problem statement.',
+          'Avoid isolating possible causes.',
+          'Define the problem.',
+          'Narrow the number of potential causes to create an efficient action plan.',
+          'Gather the facts to isolate possible causes.'
+        ],
+        answer: [3, 4, 5],
+        hint: 'خطوات حل المشكلات تهدف دائمًا لتضييق الاحتمالات وجمع الحقائق.',
+        hintEn: 'Focus on defining the problem, gathering facts, and narrowing down potential causes.',
+        explanation: 'الخطوات الصحيحة هي: تحديد المشكلة (Define the problem)، جمع الحقائق لعزل الأسباب (Gather the facts)، وتضييق الأسباب المحتملة لوضع خطة فعالة (Narrow potential causes).'
+      },
+      {
+        id: 'Q56', category: 'Networking', type: 'single',
+        text: 'Which IPv6 address would be assigned by DHCPv6 to a host that needs to reach IPv6-only resources on the internet?',
+        options: ['ff05::ff', 'fe80::b1e8:6ee4:1f37:af98', '2001:1db8:1234::1', 'fd4c:3456:0012a::1'],
+        answer: 2,
+        hint: 'عناوين الإنترنت العالمية في IPv6 (Global Unicast) تبدأ عادةً بـ 2 أو 3.',
+        hintEn: 'Global Unicast IPv6 addresses routable on the internet typically start with 2 or 3 (e.g., 2001::).',
+        explanation: 'العنوان 2001:1db8:1234::1 هو Global Unicast Address ويُستخدم للوصول إلى الإنترنت. (fe80 محلي للرابط، ff05 للبث المتعدد، fd4c محلي خاص).'
+      },
+      {
+        id: 'Q57', category: 'Operating Systems', type: 'multi', choose: 3,
+        text: 'A Windows application is frozen. Which three methods can be used to open Task Manager? (Choose 3.)',
+        options: [
+          'Press Ctrl-Alt-Esc on the keyboard.',
+          'Right-click on the desktop and choose Task Manager.',
+          'Right-click on the taskbar and choose Task Manager.',
+          'Right-click the Start icon and choose Task Manager.',
+          'Press Ctrl-Shift-Esc on the keyboard.'
+        ],
+        answer: [2, 3, 4],
+        hint: 'اختصار مدير المهام المباشر في ويندوز يجمع بين Ctrl و Shift و Esc.',
+        hintEn: 'Use Ctrl+Shift+Esc, right-click the taskbar, or right-click the Start icon.',
+        explanation: 'يمكن فتح Task Manager عن طريق: النقر بالزر الأيمن على شريط المهام (C)، أو النقر بالزر الأيمن على أيقونة ابدأ (D)، أو الضغط على Ctrl+Shift+Esc (E).'
+      },
+      {
+        id: 'Q58', category: 'Troubleshooting', type: 'single',
+        text: 'A customer cannot print and the job is pending. You suspect the networked printer is unavailable. What should you do next?',
+        options: [
+          'Tell the user to print to a different printer.',
+          'Ask the user which applications they are trying to print from.',
+          "Test the printer's network connectivity.",
+          'Replace the printer with one that works.'
+        ],
+        answer: 2,
+        hint: 'بما أنك تشك أن الطابعة غير متصلة بالشبكة، يجب اختبار فرضيتك مباشرة.',
+        hintEn: 'Since you suspect the networked printer is offline, test its network connectivity directly.',
+        explanation: 'الخطوة التالية هي اختبار اتصال الطابعة بالشبكة (Test the printer\'s network connectivity).'
+      },
+      {
+        id: 'Q60', category: 'Hardware', type: 'single', visual: 'q60',
+        text: 'A help desk technician is using Windows Device Manager to troubleshoot a hardware issue. Which indicator identifies a device that might be malfunctioning?',
+        options: ['A (Yellow warning triangle)', 'B (Question mark)', 'C (Down arrow)', 'D (Red X)'],
+        answer: 0,
+        hint: 'الأيقونة العالمية للتحذير أو وجود خلل في تعريف الجهاز هي المثلث الأصفر.',
+        hintEn: 'A yellow warning triangle with an exclamation mark indicates a malfunctioning device.',
+        explanation: 'المثلث الأصفر الذي يحتوي على علامة تعجب (A) يشير إلى وجود عطل أو مشكلة في تعريف الجهاز في Device Manager.'
+      },
+      {
+        id: 'Q61', category: 'Help Desk', type: 'single',
+        text: 'What is the purpose of a queue management system for a help desk?',
+        options: [
+          'It ensures that customer issues are addressed based only on issue complexity.',
+          'It ensures that customer issues are addressed fairly and timely.',
+          'It allows clients to choose their place in the queue.',
+          'It allows technicians to choose which ticket they want to complete.'
+        ],
+        answer: 1,
+        hint: 'نظام إدارة الطوابير ينظم تذاكر الدعم ليحصل كل عميل على حقه بشكل عادل.',
+        hintEn: 'Queue management ensures tickets are handled fairly, by priority, and in a timely manner.',
+        explanation: 'يضمن نظام إدارة الطوابير (Queue Management) معالجة مشكلات العملاء بعدالة وفي الوقت المناسب.'
+      },
+      {
+        id: 'Q63', category: 'Security', type: 'single',
+        text: 'Someone claiming to work in networking calls and persuades you to use Wi-Fi details they provide. Which type of attack is this?',
+        options: ['A Man-in-the-Middle attack.', 'A Cousin Domain attack.', 'A Smishing attack.', 'An Account Takeover.'],
+        answer: 0,
+        hint: 'إجبار الضحية على الاتصال بشبكة واي فاي مزيفة يمكّن المهاجم من اعتراض البيانات.',
+        hintEn: 'Directing traffic through a rogue Wi-Fi lets the attacker intercept data (Man-in-the-Middle).',
+        explanation: 'استدراجك للاتصال بشبكة Wi-Fi غير موثوقة يسمح للمهاجم بالتنصت على البيانات، وهو هجوم رجل في المنتصف (Man-in-the-Middle).'
+      },
+      {
+        id: 'Q64', category: 'Security', type: 'single',
+        text: 'Which password is most secure?',
+        options: ['IL0veP@nc@Ke$', 'Jonathan1!', 'zxcvbnm,.?', 'ONOm@topoeia'],
+        answer: 0,
+        hint: 'ابحث عن كلمة المرور الأطول والتي تدمج بين الأحرف الكبيرة والصغيرة والأرقام والرموز.',
+        hintEn: 'Pick the longest password mixing uppercase, lowercase, numbers, and symbols without common words.',
+        explanation: 'كلمة IL0veP@nc@Ke$ هي الأقوى لأنها طويلة، لا تستخدم نمطًا سهلًا من لوحة المفاتيح أو اسمًا شائعًا، وتخلط بين الرموز والأرقام والأحرف الكبيرة والصغيرة.'
+      },
+      {
+        id: 'Q65', category: 'Privacy & PII', type: 'multi', choose: 3,
+        text: 'Which three individual pieces of information are PII and should be protected? (Choose 3.)',
+        options: ['Language preference', 'Place of birth', 'Credit card number', 'Social Security Number (SSN)', 'First name', 'Email address'],
+        answer: [2, 3, 5],
+        hint: 'اختر البيانات المالية والرقم القومي والبريد الإلكتروني.',
+        hintEn: 'Select financial details, government ID (SSN), and email address.',
+        explanation: 'رقم البطاقة الائتمانية (Credit card number)، رقم الضمان الاجتماعي (SSN)، والبريد الإلكتروني (Email address) كلها معلومات شخصية حساسة (PII).'
+      },
+      {
+        id: 'Q66', category: 'Cloud & Productivity', type: 'single',
+        text: 'An employee struggles with using Google Drive for storing Microsoft Office files edited locally with custom templates. What should you recommend?',
+        options: [
+          'Use AirDrop to transfer files.',
+          'Instruct the employee to download and install Google Drive for Desktop.',
+          'Manually upload all files at the end of every work day.',
+          'Stop using Microsoft Office.'
+        ],
+        answer: 1,
+        hint: 'تطبيق سطح المكتب يقوم بالمزامنة التلقائية بين الجهاز والسحابة.',
+        hintEn: 'Google Drive for Desktop automatically syncs local Office files with the cloud.',
+        explanation: 'تثبيت تطبيق Google Drive for Desktop يتيح للمستخدم فتح ملفات Office وتعديلها محليًا مع مزامنتها تلقائيًا على السحابة.'
+      },
+      {
+        id: 'Q68', category: 'Operating Systems', type: 'single',
+        text: 'A macOS user needs help closing some Safari processes that are no longer responding. Which option will close the processes in Activity Monitor?',
+        options: ['Force Quit', 'End Process', 'End Task', 'Force Stop'],
+        answer: 0,
+        hint: 'في نظام macOS لا يُسمى End Task مثل ويندوز.',
+        hintEn: 'On macOS Activity Monitor, the equivalent of Windows "End Task" is Force Quit.',
+        explanation: 'في نظام macOS داخل Activity Monitor، الخيار المستخدم لإنهاء تطبيق لا يستجيب هو Force Quit.'
+      },
+      {
+        id: 'Q69', category: 'Virtualization', type: 'single',
+        text: 'A new employee complains her virtual machine (VM) is very slow and needs more resources. How can the VM be configured with more resources?',
+        options: [
+          'Resources can be added from the hypervisor software.',
+          'Resources are not configurable after provisioning.',
+          'From either the hypervisor or inside the VM.',
+          'From within the virtual machine.'
+        ],
+        answer: 0,
+        hint: 'تخصيص الرام والمعالج للجهاز الوهمي يتم من البرنامج المضيف الذي يديره.',
+        hintEn: 'Virtual CPU and RAM allocations are managed from the hypervisor software.',
+        explanation: 'تتم إضافة الموارد (CPU / RAM) للأجهزة الافتراضية من خلال برنامج الـ Hypervisor الذي يديرها.'
+      },
+      {
+        id: 'Q71', category: 'Troubleshooting', type: 'single',
+        text: 'A workgroup printer was unplugged, then plugged back in and restarted. When printing again from Remote Desktop, the file still does not print. What should you do next?',
+        options: [
+          'Clear the print queue and try to print again.',
+          'Reinstall the printer drivers.',
+          'Verify it is set as default.',
+          'Check PC network connection.'
+        ],
+        answer: 0,
+        hint: 'غالبًا تتعلق أوامر الطباعة القديمة في قائمة الانتظار بعد انقطاع الطاقة.',
+        hintEn: 'Stuck print jobs left over from a power loss should be cleared from the print queue first.',
+        explanation: 'الخطوة التالية هي مسح قائمة انتظار الطباعة (Clear the print queue) ثم المحاولة مرة أخرى.'
+      },
+      {
+        id: 'Q72', category: 'Networking', type: 'single',
+        text: 'You are investigating a DNS problem. Which command can you use to query DNS records from a command-line interface?',
+        options: ['ping', 'traceroute', 'nslookup', 'netstat'],
+        answer: 2,
+        hint: 'اسم الأمر اختصار لـ Name Server Lookup.',
+        hintEn: 'The command stands for Name Server Lookup.',
+        explanation: 'الأمر nslookup هو الأداة القياسية للاستعلام عن سجلات DNS من موجه الأوامر.'
+      },
+      {
+        id: 'Q73', category: 'Security', type: 'single',
+        text: 'Jason receives an urgent email from HR threatening loss of benefits unless he clicks a link to register. What should you tell Jason to do?',
+        options: [
+          'Reply to ask for more information.',
+          'Report the email to the IT department that handles threats, then delete the email.',
+          'Show another employee and ask what they think.',
+          'Click on the link to check if it is authentic.'
+        ],
+        answer: 1,
+        hint: 'هذه رسالة تصيد احتيالي (Phishing) تستخدم التهديد والاستعجال.',
+        hintEn: 'Urgent threats demanding link clicks indicate phishing—report to IT and delete it.',
+        explanation: 'الإجراء الأمني الصحيح هو الإبلاغ عن البريد لقسم أمن المعلومات/IT ثم حذفه دون النقر على أي رابط.'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 3. APP STATE & HELPERS
+     * =========================================================================
+     */
+    let selectedCountMode = 'all';
+    let quizQuestions = [];
+    let currentIndex = 0;
+    let userResponses = {}; // { [qIndex]: { submitted: bool, isCorrect: bool, value: any } }
+
+    const els = {
+      startScreen: document.getElementById('startScreen'),
+      examScreen: document.getElementById('examScreen'),
+      summaryScreen: document.getElementById('summaryScreen'),
+      headerStats: document.getElementById('headerStats'),
+      progressBarContainer: document.getElementById('progressBarContainer'),
+      progressBar: document.getElementById('progressBar'),
+      statCurrent: document.getElementById('statCurrent'),
+      statTotal: document.getElementById('statTotal'),
+      statScore: document.getElementById('statScore'),
+      totalBankCount: document.getElementById('totalBankCount'),
+      qBadge: document.getElementById('qBadge'),
+      qTypeBadge: document.getElementById('qTypeBadge'),
+      qCategoryBadge: document.getElementById('qCategoryBadge'),
+      hintToggleBtn: document.getElementById('hintToggleBtn'),
+      hintBox: document.getElementById('hintBox'),
+      hintTextAr: document.getElementById('hintTextAr'),
+      hintTextEn: document.getElementById('hintTextEn'),
+      qText: document.getElementById('qText'),
+      visualContainer: document.getElementById('visualContainer'),
+      answerArea: document.getElementById('answerArea'),
+      submitContainer: document.getElementById('submitContainer'),
+      submitAnswerBtn: document.getElementById('submitAnswerBtn'),
+      feedbackBox: document.getElementById('feedbackBox'),
+      feedbackTitle: document.getElementById('feedbackTitle'),
+      feedbackBody: document.getElementById('feedbackBody'),
+      prevBtn: document.getElementById('prevBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      toggleNavBtn: document.getElementById('toggleNavBtn'),
+      questionNavigator: document.getElementById('questionNavigator'),
+      navGrid: document.getElementById('navGrid'),
+      finishExamBtn: document.getElementById('finishExamBtn'),
+      reviewContainer: document.getElementById('reviewContainer'),
+    };
+
+    els.totalBankCount.textContent = QUESTION_BANK.length;
+
+    // Theme Toggle
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+    });
+
+    // Count buttons
+    document.querySelectorAll('.count-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.count-btn').forEach(b => {
+          b.classList.remove('active', 'border-sky-500', 'bg-sky-50', 'dark:bg-sky-950/40', 'text-sky-700', 'dark:text-sky-300');
+          b.classList.add('border-slate-200', 'dark:border-slate-700');
+        });
+        btn.classList.add('active', 'border-sky-500', 'bg-sky-50', 'dark:bg-sky-950/40', 'text-sky-700', 'dark:text-sky-300');
+        btn.classList.remove('border-slate-200', 'dark:border-slate-700');
+        selectedCountMode = btn.dataset.count;
+      });
+    });
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startExam(randomize) {
+      let pool = JSON.parse(JSON.stringify(QUESTION_BANK));
+      if (randomize) pool = shuffle(pool);
+      if (selectedCountMode !== 'all') {
+        const limit = parseInt(selectedCountMode, 10);
+        pool = pool.slice(0, Math.min(limit, pool.length));
+      }
+
+      // Optionally shuffle single/multi options while tracking correct index
+      if (randomize) {
+        pool.forEach(q => {
+          if (q.type === 'single' && !q.id.startsWith('Q60')) {
+            const indexed = q.options.map((opt, idx) => ({ opt, isAns: idx === q.answer }));
+            const shuffled = shuffle(indexed);
+            q.options = shuffled.map(x => x.opt);
+            q.answer = shuffled.findIndex(x => x.isAns);
+          } else if (q.type === 'multi') {
+            const indexed = q.options.map((opt, idx) => ({ opt, isAns: q.answer.includes(idx) }));
+            const shuffled = shuffle(indexed);
+            q.options = shuffled.map(x => x.opt);
+            q.answer = shuffled.map((x, idx) => x.isAns ? idx : -1).filter(x => x !== -1);
+          }
+        });
+      }
+
+      quizQuestions = pool;
+      currentIndex = 0;
+      userResponses = {};
+
+      els.startScreen.classList.add('hidden');
+      els.summaryScreen.classList.add('hidden');
+      els.examScreen.classList.remove('hidden');
+      els.headerStats.classList.remove('hidden');
+      els.progressBarContainer.classList.remove('hidden');
+      els.statTotal.textContent = quizQuestions.length;
+
+      renderQuestion();
+      renderNavigator();
+    }
+
+    document.getElementById('startRandomBtn').addEventListener('click', () => startExam(true));
+    document.getElementById('startOriginalBtn').addEventListener('click', () => startExam(false));
+    document.getElementById('retakeRandomBtn').addEventListener('click', () => startExam(true));
+
+    // Hint Toggle
+    els.hintToggleBtn.addEventListener('click', () => {
+      els.hintBox.classList.toggle('hidden');
+    });
+
+    // Navigator Toggle
+    els.toggleNavBtn.addEventListener('click', () => {
+      els.questionNavigator.classList.toggle('hidden');
+    });
+
+    function getScore() {
+      return Object.values(userResponses).filter(r => r.submitted && r.isCorrect).length;
+    }
+
+    function updateHeaderStats() {
+      els.statCurrent.textContent = currentIndex + 1;
+      els.statScore.textContent = getScore();
+      const pct = ((currentIndex + 1) / quizQuestions.length) * 100;
+      els.progressBar.style.width = `${pct}%`;
+    }
+
+    function renderNavigator() {
+      els.navGrid.innerHTML = '';
+      quizQuestions.forEach((q, idx) => {
+        const res = userResponses[idx];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+        let cls = 'h-9 rounded-lg text-xs font-bold border transition ';
+        if (idx === currentIndex) cls += 'ring-2 ring-sky-500 ';
+        if (res && res.submitted) {
+          cls += res.isCorrect
+            ? 'bg-emerald-500 text-white border-emerald-600'
+            : 'bg-rose-500 text-white border-rose-600';
+        } else {
+          cls += 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 hover:border-sky-400';
+        }
+        btn.className = cls;
+        btn.addEventListener('click', () => {
+          currentIndex = idx;
+          renderQuestion();
+        });
+        els.navGrid.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const q = quizQuestions[currentIndex];
+      const res = userResponses[currentIndex];
+
+      updateHeaderStats();
+      els.qBadge.textContent = q.id;
+      els.qCategoryBadge.textContent = q.category || 'CCST';
+      els.hintBox.classList.add('hidden');
+      els.hintTextAr.textContent = q.hint;
+      els.hintTextEn.textContent = q.hintEn || '';
+      els.qText.textContent = q.text;
+
+      const typeMap = {
+        single: 'اختيار واحد',
+        multi: `اختيار متعدد (اختر ${q.choose || 2})`,
+        tf: 'صح / خطأ (True / False)',
+        match: 'مطابقة / ترتيب'
+      };
+      els.qTypeBadge.textContent = typeMap[q.type] || 'سؤال';
+
+      // Visual SVG / Mockup
+      if (q.visual && visuals[q.visual]) {
+        els.visualContainer.innerHTML = visuals[q.visual]();
+        els.visualContainer.classList.remove('hidden');
+      } else {
+        els.visualContainer.innerHTML = '';
+        els.visualContainer.classList.add('hidden');
+      }
+
+      els.answerArea.innerHTML = '';
+      els.submitContainer.classList.add('hidden');
+      els.feedbackBox.classList.add('hidden');
+
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+      // 1) SINGLE CHOICE
+      if (q.type === 'single') {
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          let cls = 'ltr-text w-full p-4 rounded-2xl border-2 text-sm sm:text-base font-medium transition flex items-start gap-3 ';
+          if (res && res.submitted) {
+            btn.disabled = true;
+            if (idx === q.answer) {
+              cls += 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200';
+            } else if (idx === res.value && !res.isCorrect) {
+              cls += 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200';
+            } else {
+              cls += 'border-slate-200 dark:border-slate-800 opacity-60';
+            }
+          } else {
+            cls += 'border-slate-200 dark:border-slate-700 hover:border-sky-500 hover:bg-sky-50/60 dark:hover:bg-slate-800/80';
+          }
+          btn.className = cls;
+          btn.innerHTML = `<span class="shrink-0 w-7 h-7 rounded-lg bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold text-slate-800 dark:text-slate-100">${letters[idx]}</span><span class="flex-1">${opt}</span>`;
+          btn.addEventListener('click', () => {
+            if (res && res.submitted) return;
+            userResponses[currentIndex] = {
+              submitted: true,
+              value: idx,
+              isCorrect: idx === q.answer
+            };
+            renderQuestion();
+            renderNavigator();
+          });
+          els.answerArea.appendChild(btn);
+        });
+      }
+
+      // 2) MULTI SELECT
+      else if (q.type === 'multi') {
+        const selectedSet = new Set(res ? res.value : []);
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isChecked = selectedSet.has(idx);
+          let cls = 'ltr-text w-full p-4 rounded-2xl border-2 text-sm sm:text-base font-medium transition flex items-start gap-3 ';
+          if (res && res.submitted) {
+            btn.disabled = true;
+            if (q.answer.includes(idx)) {
+              cls += 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200';
+            } else if (isChecked) {
+              cls += 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200';
+            } else {
+              cls += 'border-slate-200 dark:border-slate-800 opacity-60';
+            }
+          } else {
+            cls += isChecked
+              ? 'border-sky-500 bg-sky-50 dark:bg-sky-950/40'
+              : 'border-slate-200 dark:border-slate-700 hover:border-sky-400';
+          }
+          btn.className = cls;
+          btn.innerHTML = `<span class="shrink-0 w-7 h-7 rounded-lg border border-slate-400 flex items-center justify-center text-xs font-bold">${isChecked ? '✓' : letters[idx]}</span><span class="flex-1">${opt}</span>`;
+          btn.addEventListener('click', () => {
+            if (res && res.submitted) return;
+            if (selectedSet.has(idx)) selectedSet.delete(idx);
+            else selectedSet.add(idx);
+            userResponses[currentIndex] = { submitted: false, value: Array.from(selectedSet), isCorrect: false };
+            renderQuestion();
+          });
+          els.answerArea.appendChild(btn);
+        });
+
+        if (!res || !res.submitted) {
+          els.submitContainer.classList.remove('hidden');
+          els.submitAnswerBtn.onclick = () => {
+            const picked = [...selectedSet].sort();
+            const correct = [...q.answer].sort();
+            const isCorrect = JSON.stringify(picked) === JSON.stringify(correct);
+            userResponses[currentIndex] = { submitted: true, value: picked, isCorrect };
+            renderQuestion();
+            renderNavigator();
+          };
+        }
+      }
+
+      // 3) TRUE / FALSE (or YES / NO)
+      else if (q.type === 'tf') {
+        const isYesNo = q.statements[0].answer === 'Yes' || q.statements[0].answer === 'No';
+        const choices = isYesNo ? ['Yes', 'No'] : ['True', 'False'];
+        const currentVals = (res && res.value) ? res.value : {};
+
+        q.statements.forEach((st, idx) => {
+          const row = document.createElement('div');
+          row.className = 'ltr-text p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          const textDiv = document.createElement('div');
+          textDiv.className = 'text-sm font-medium flex-1';
+          textDiv.textContent = st.text;
+
+          const btnsDiv = document.createElement('div');
+          btnsDiv.className = 'flex gap-2 shrink-0';
+
+          choices.forEach(ch => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = ch;
+            const picked = currentVals[idx] === ch;
+            let bCls = 'px-4 py-1.5 rounded-xl border text-xs font-bold transition ';
+            if (res && res.submitted) {
+              b.disabled = true;
+              if (ch === st.answer) bCls += 'bg-emerald-500 text-white border-emerald-600';
+              else if (picked) bCls += 'bg-rose-500 text-white border-rose-600';
+              else bCls += 'border-slate-300 dark:border-slate-600 opacity-50';
+            } else {
+              bCls += picked
+                ? 'bg-sky-600 text-white border-sky-600'
+                : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-600 hover:border-sky-400';
+            }
+            b.className = bCls;
+            b.addEventListener('click', () => {
+              if (res && res.submitted) return;
+              const updated = { ...currentVals, [idx]: ch };
+              userResponses[currentIndex] = { submitted: false, value: updated, isCorrect: false };
+              renderQuestion();
+            });
+            btnsDiv.appendChild(b);
+          });
+
+          row.appendChild(textDiv);
+          row.appendChild(btnsDiv);
+          els.answerArea.appendChild(row);
+        });
+
+        if (!res || !res.submitted) {
+          els.submitContainer.classList.remove('hidden');
+          els.submitAnswerBtn.onclick = () => {
+            const isCorrect = q.statements.every((st, i) => currentVals[i] === st.answer);
+            userResponses[currentIndex] = { submitted: true, value: currentVals, isCorrect };
+            renderQuestion();
+            renderNavigator();
+          };
+        }
+      }
+
+      // 4) MATCHING / ORDERING
+      else if (q.type === 'match') {
+        const currentVals = (res && res.value) ? res.value : {};
+        q.pairs.forEach((p, idx) => {
+          const row = document.createElement('div');
+          row.className = 'ltr-text p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          const lbl = document.createElement('div');
+          lbl.className = 'text-sm font-medium flex-1';
+          lbl.textContent = p.label;
+
+          const select = document.createElement('select');
+          select.disabled = Boolean(res && res.submitted);
+          let sCls = 'px-3 py-2 rounded-xl border text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 outline-none max-w-full sm:max-w-[260px] ';
+          if (res && res.submitted) {
+            sCls += currentVals[idx] === p.answer
+              ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400'
+              : 'border-rose-500 text-rose-600 dark:text-rose-400';
+          } else {
+            sCls += 'border-slate-300 dark:border-slate-600 focus:border-sky-500';
+          }
+          select.className = sCls;
+
+          const defOpt = document.createElement('option');
+          defOpt.value = '';
+          defOpt.textContent = '-- Select --';
+          select.appendChild(defOpt);
+
+          q.choices.forEach(c => {
+            const o = document.createElement('option');
+            o.value = c;
+            o.textContent = c;
+            if (currentVals[idx] === c) o.selected = true;
+            select.appendChild(o);
+          });
+
+          select.addEventListener('change', () => {
+            currentVals[idx] = select.value;
+            userResponses[currentIndex] = { submitted: false, value: currentVals, isCorrect: false };
+          });
+
+          row.appendChild(lbl);
+          row.appendChild(select);
+          els.answerArea.appendChild(row);
+        });
+
+        if (!res || !res.submitted) {
+          els.submitContainer.classList.remove('hidden');
+          els.submitAnswerBtn.onclick = () => {
+            const isCorrect = q.pairs.every((p, i) => currentVals[i] === p.answer);
+            userResponses[currentIndex] = { submitted: true, value: { ...currentVals }, isCorrect };
+            renderQuestion();
+            renderNavigator();
+          };
+        }
+      }
+
+      // Show Feedback if submitted
+      if (res && res.submitted) {
+        els.feedbackBox.classList.remove('hidden');
+        if (res.isCorrect) {
+          els.feedbackBox.className = 'mt-6 p-5 rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/35 text-sm sm:text-base leading-relaxed fade-in';
+          els.feedbackTitle.className = 'font-extrabold text-base sm:text-lg mb-2 text-emerald-700 dark:text-emerald-300';
+          els.feedbackTitle.textContent = '✅ إجابة صحيحة!';
+          els.feedbackBody.innerHTML = `<p><strong>الشرح:</strong> ${q.explanation}</p>`;
+        } else {
+          els.feedbackBox.className = 'mt-6 p-5 rounded-2xl border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/35 text-sm sm:text-base leading-relaxed fade-in';
+          els.feedbackTitle.className = 'font-extrabold text-base sm:text-lg mb-2 text-rose-700 dark:text-rose-300';
+          els.feedbackTitle.textContent = '❌ إجابة غير صحيحة';
+          els.feedbackBody.innerHTML = `<p><strong>الإجابة الصحيحة والشرح:</strong> ${q.explanation}</p>`;
+        }
+      }
+
+      // Prev / Next button states
+      els.prevBtn.disabled = currentIndex === 0;
+      els.nextBtn.textContent = currentIndex === quizQuestions.length - 1 ? 'عرض النتيجة النهائية' : 'السؤال التالي →';
+    }
+
+    els.prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    els.nextBtn.addEventListener('click', () => {
+      if (currentIndex < quizQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    });
+
+    els.finishExamBtn.addEventListener('click', showSummary);
+
+    function showSummary() {
+      els.examScreen.classList.add('hidden');
+      els.summaryScreen.classList.remove('hidden');
+      els.reviewContainer.classList.add('hidden');
+
+      const total = quizQuestions.length;
+      const correct = getScore();
+      const answered = Object.values(userResponses).filter(r => r.submitted).length;
+      const wrong = answered - correct;
+      const unanswered = total - answered;
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById('finalPercent').textContent = `${pct}%`;
+      document.getElementById('sumCorrect').textContent = correct;
+      document.getElementById('sumWrong').textContent = wrong;
+      document.getElementById('sumUnanswered').textContent = unanswered;
+
+      const passBadge = document.getElementById('passBadge');
+      const subtitle = document.getElementById('summarySubtitle');
+      if (pct >= 70) {
+        passBadge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-extrabold mb-4 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300';
+        passBadge.textContent = '🎉 ناجح (PASS) — أحسنت!';
+        subtitle.textContent = `درجتك ${correct} من ${total} (تجاوزت درجة النجاح 70%).`;
+      } else {
+        passBadge.className = 'inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-extrabold mb-4 bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300';
+        passBadge.textContent = '💪 يحتاج مراجعة (أقل من 70%)';
+        subtitle.textContent = `درجتك ${correct} من ${total}. راجع الأخطاء وأعد المحاولة بترتيب جديد.`;
+      }
+    }
+
+    function renderReview(onlyWrong) {
+      els.reviewContainer.innerHTML = '';
+      els.reviewContainer.classList.remove('hidden');
+
+      const items = quizQuestions
+        .map((q, idx) => ({ q, idx, res: userResponses[idx] }))
+        .filter(item => !onlyWrong || !item.res || !item.res.submitted || !item.res.isCorrect);
+
+      if (items.length === 0) {
+        els.reviewContainer.innerHTML = '<div class="text-center p-6 text-emerald-500 font-bold">رائع! لا توجد أخطاء لمراجعتها 🎉</div>';
+        return;
+      }
+
+      items.forEach(({ q, idx, res }) => {
+        const card = document.createElement('div');
+        const ok = res && res.submitted && res.isCorrect;
+        card.className = `p-4 rounded-2xl border ${ok ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20' : 'border-rose-300 dark:border-rose-800 bg-rose-50/40 dark:bg-rose-950/20'}`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-2 text-xs font-bold">
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800">${q.id} (سؤال ${idx + 1})</span>
+            <span class="${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${ok ? '✅ صحيحة' : '❌ خاطئة / غير مجابة'}</span>
+          </div>
+          <div class="ltr-text text-sm font-semibold mb-2">${q.text}</div>
+          <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <strong>الشرح:</strong> ${q.explanation}
+          </div>
+        `;
+        els.reviewContainer.appendChild(card);
+      });
+    }
+
+    document.getElementById('reviewWrongBtn').addEventListener('click', () => renderReview(true));
+    document.getElementById('reviewAllBtn').addEventListener('click', () => renderReview(false));
+  </script>
+</body>
+</html>
